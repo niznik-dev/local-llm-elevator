@@ -321,6 +321,7 @@ body{overflow-x:clip}
 .model .name{font-weight:600}
 .model .lab{color:var(--ink-soft); font-size:.84rem}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
+.model p.lookup{font-size:.8rem; cursor:help}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
   color:var(--ink); background:var(--hazard); text-decoration:none; vertical-align:2px}
 .hf:hover{background:var(--ink); color:var(--hazard)}
@@ -572,7 +573,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 <!-- Data lives here so it can be lifted into a JSON file for pull requests. -->
 <script id="model-data" type="application/json">
 {
- "updated": "November 19, 2026",
+ "updated": "December 4, 2026",
  "devices": [
   {
    "name": "32GB MacBook Pro",
@@ -775,11 +776,12 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
     },
     {
-     "name": "Qwen3.6-35B-A3B",
+     "name": "Qwen4 35B-A3B",
      "lab": "Alibaba",
-     "use": "Fast agentic and tool-use loops.",
+     "use": "Fast agentic and tool-use loops with a 1M-token context; reads text, images, and video. Apache 2.0.",
      "pop": 3,
-     "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+     "hf": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "lookup": {"kind": "Engram", "params": "~20B", "q4": 11}
     },
     {
      "name": "Gemma 4 31B",
@@ -940,6 +942,14 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "use": "General reasoning and agents; free tier on OpenRouter.",
      "pop": 3,
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+    },
+    {
+     "name": "DeepSeek V4.1 Flash",
+     "lab": "DeepSeek",
+     "use": "Agentic coding at volume; reads text and images. MIT license.",
+     "pop": 3,
+     "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "lookup": {"kind": "Engram", "params": "196B", "q4": 110}
     }
    ],
    "gem": {
@@ -970,13 +980,6 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "use": "Long-horizon coding and agents with a 1M-token context; reads text, images, video, and audio. Tuned for M5 Ultra Mac Studios.",
      "pop": 2,
      "hf": "https://huggingface.co/collections/meta-models/muse-spark-open"
-    },
-    {
-     "name": "DeepSeek V4.1 Flash",
-     "lab": "DeepSeek",
-     "use": "Agentic coding at volume; reads text and images. A 552B backbone plus a 196B lookup memory (Engram) that can be offloaded to system RAM, which would drop it to the ~500B floor. MIT license.",
-     "pop": 3,
-     "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
     }
    ],
    "gem": {
@@ -1214,7 +1217,9 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const u = hfUrl(m.hf);
       const link = u ? `<a class="hf" href="${u}" target="_blank" rel="noopener" aria-label="Open ${esc(m.name)} on Hugging Face">HF</a>` : "";
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${signal(m.pop)}${link}${m.lab ? ` <span class="lab">${esc(m.lab)}</span>` : ""}<p>${esc(m.use)}</p>${gates}</div>`;
+      const lk = m.lookup;
+      const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${signal(m.pop)}${link}${m.lab ? ` <span class="lab">${esc(m.lab)}</span>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){

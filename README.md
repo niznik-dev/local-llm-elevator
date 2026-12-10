@@ -45,6 +45,7 @@ count). Hover it for where the number comes from.
 | **🏢 Data center** | How many 80GB H100s or ~180GB B200s hold the 8-bit (FP8) weights, at 90% usable per card (minimums, not deployment-shaped counts) |
 | **Comparable Claude model** | The Claude tier you'd reach for on the same kind of task (not a claim of equal performance) |
 | **Comparable ChatGPT model** | The same idea for OpenAI's API tiers (GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra) |
+| **💾 Lookup memory** | Some models (Qwen4, DeepSeek V4.1 Flash) pair a backbone with a large lookup table such as DeepSeek's Engram. Each token reads only a few of its rows, so it needn't sit in GPU memory: spare RAM or even the SSD will do. Floors place these models by **backbone only**, the minimum that must fit in GPU-like memory, and a 💾 note gives the table's size, which is mostly a disk-space cost |
 | **Popularity** | A rough three-step signal from OpenRouter token usage and Hugging Face downloads |
 | **Alpha Site (rifts)** | Off the numbered floors, like Stargate's off-world bases. A model built to run at 2 or 3 bits (trained that way, not squeezed down after training) is a hologram of its original, placed by its own memory footprint. Its gate lights one chevron per bit and links back to the original floor. Shown by default; **Hide 2-bit sites** in *Reading the shaft* hides them (remembered per browser) |
 | **Gem** | Decoration. It's a mine shaft, so gems get roughly pricier the deeper you go (quartz to red diamond, then antimatter). They say nothing about the model |
@@ -89,14 +90,18 @@ All model and device data lives in a JSON block inside `index.html`:
 | `"datacenter"` | Cards for the 🏢 line, with a `url` for each name's link |
 | `"rifts"` | Lower-bit editions of a model on a deeper floor (e.g. NVIDIA's 2-bit Bolt): `from` (the original model's `name`), `bits`, `mem` / `memLabel`, `use`, `slide`, `hf`. Each one appears as a hologram card at the depth its memory reaches, named Alpha Site, Beta Site, … in data order (append new ones; don't reorder) |
 
-To add a model, append it to the matching level's `models` array; to change the memory budget
+To add a model, append it to the matching level's `models` array. For a model with a lookup table, place it
+by its backbone and add `"lookup": {"kind": "Engram", "params": "~20B", "q4": 11}` (table size in parameters
+and approximate GB at Q4); to change the memory budget
 assumptions, edit `appsReserveGB` and `contextReserveGB`. Prices are US prices as of November 2026
 (street prices for GPUs); add `"priceEst": true` to mark one as a rough estimate. Bump `"updated"`
 when you do.
 
 ## Caveats
 
-Memory figures are approximate and vary by quant format and runtime. Check each model card before you
+Memory figures are approximate and vary by quant format and runtime. Running a lookup table from disk was
+checked on one model (Qwen4 on a 32GB Mac, short prompts); long prompts read more of the table, so very long
+contexts may slow down when it isn't in RAM. Check each model card before you
 download 400GB of weights.
 
 ## License
