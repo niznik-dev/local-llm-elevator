@@ -99,7 +99,9 @@ when you do.
 
 ## Caveats
 
-Memory figures are approximate and vary by quant format and runtime. Running a lookup table from disk was
+Memory figures are approximate and vary by quant format and runtime. The 64GB MacBook Pro stop uses a measured
+value: Metal reports about 52GB (~81%) usable by the GPU by default on a 64GB M5 Max; other sizes use the ~67% / ~75%
+estimate. Running a lookup table from disk was
 checked on one model (Qwen4 on a 32GB Mac, short prompts); long prompts read more of the table, so very long
 contexts may slow down when it isn't in RAM. Check each model card before you
 download 400GB of weights.
