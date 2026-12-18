@@ -551,8 +551,6 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       <span class="aside" data-kind="unified"><b>Why laptops, then Studios?</b> Up through 64GB, a laptop is the popular choice, so the shallow stops are 16-inch 💻 MacBook Pros: the biggest fans and battery of any MacBook, which matters when a model keeps the GPU busy for minutes. (No Airs here: with no fan, they slow down under a long run.) Past that, most people who want more memory buy a desk machine, so the deep end switches to Mac Studios.</span>
       <span class="aside" data-kind="vram"><b>Why a 3090 from 2020?</b> It’s still the home-LLM workhorse: 24GB per card, plentiful on the used market, and far cheaper than the hard-to-find RTX 5090. Stack two or four and you reach floors no single gaming card can.</span>
       <span class="aside" id="riftAside"><b>What’s the α?</b> Squeezing an ordinary model down to 2 bits usually breaks it, so the floors stop at 4-bit. A few models are <b>trained</b> to run at 2 or 3 bits, though, and hold up far better. They sit off the numbered floors at Stargate-style sites (Alpha, Beta, …), placed by their own memory needs and linked to the original. The 2-bit Nemotron 3.5 Bolt is the first, and it’s worth a try on a 24GB card. <button type="button" class="gate-link rift-toggle" id="riftToggle" aria-pressed="false">Hide 2-bit sites</button></span>
-      <span class="aside"><b>Why gems?</b> It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.</span>
-      <span class="aside"><b>That’s… a Chaos Emerald!</b> Sorry, we’re not playing Sonic right now. It’s a plain emerald on B11, and collecting all seven won’t make your GPU go Super.</span>
     </div>
   </div>
 </section>
@@ -1106,6 +1104,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    ],
    "gem": {
     "name": "Emerald",
+    "eggTitle": "That’s… a Chaos Emerald!",
+    "egg": "Sorry, we’re not playing Sonic right now. It’s a plain emerald, and collecting all seven won’t make your GPU go Super.",
     "color": "#1E9E5A"
    }
   },
@@ -1351,11 +1351,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     + D.gpus.map(g => `<span class="tick" data-kind="vram" style="left:${pct(g.vram)}%;background:var(--${g.vendor})"></span>`).join("");
   const bar = (q, v, label) => `<div class="bar ${q}"><span class="q">${q.toUpperCase()}</span><span class="track"><span class="fill" style="width:${pct(v)}%"></span>${ticks}</span><span class="val">${label || fmt(v)}</span></div>`;
   const gemSvg = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,3 18,3 22,9 12,21 2,9" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="1" stroke-linejoin="round"/><path d="M2 9h20M6 3l3 6 3-6 3 6 3-6M9 9l3 12 3-12" fill="none" stroke="rgba(0,0,0,.22)" stroke-width=".8"/><path d="M7.5 4.5l1.6 3" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+  const GEM_WHY = "It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.";
   const gem = g => {
     if (!g) return "";
     const body = `${gemSvg(g.color)}<span>${esc(g.name)}${g.note ? `<em>${esc(g.note)}</em>` : ""}</span>`;
-    if (!g.egg) return `<div class="gem">${body}</div>`;
-    return `<div class="gem egg" tabindex="0" aria-describedby="egg-tip">${body}<span class="egg-tip" id="egg-tip" role="tooltip"><b>Containment status: stable</b>${esc(g.egg)}</span></div>`;
+    const id = "gem-tip-" + g.name.toLowerCase().replace(/[^a-z]+/g, "-");
+    const title = g.eggTitle || (g.egg ? "Containment status: stable" : "Why gems?");
+    return `<div class="gem egg" tabindex="0" aria-describedby="${id}">${body}<span class="egg-tip" id="${id}" role="tooltip"><b>${esc(title)}</b>${esc(g.egg || GEM_WHY)}</span></div>`;
   };
   const signal = n => n ? `<span class="sig" role="img" aria-label="Popularity ${n} of 3">${[1,2,3].map(k => `<b class="${k<=n?"on":""}"></b>`).join("")}</span>` : "";
   // A model's first month has no usage history yet, so it glints instead of showing a popularity guess.
