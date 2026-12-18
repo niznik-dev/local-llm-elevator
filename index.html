@@ -331,6 +331,12 @@ body{overflow-x:clip}
 .sig b{display:block; width:4px; border-radius:1px; background:var(--line)}
 .sig b:nth-child(1){height:5px} .sig b:nth-child(2){height:8px} .sig b:nth-child(3){height:12px}
 .sig b.on{background:var(--ink)}
+.new{position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:.2rem; margin-left:.35rem; padding:0 .4rem 0 .3rem; border-radius:999px; vertical-align:1px;
+  font:700 .62rem var(--mono); letter-spacing:.06em; color:var(--ink); background:color-mix(in srgb, var(--you) 18%, var(--paper)); cursor:help}
+.new svg{width:10px; height:10px}
+.new::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); transform:translateX(-120%)}
+@media (prefers-reduced-motion: no-preference){.new::after{animation:glint 4.5s ease-in-out infinite}}
+@keyframes glint{0%,70%{transform:translateX(-120%)} 100%{transform:translateX(120%)}}
 
 .mem{display:grid; gap:.35rem; font-size:.8rem}
 .bar{display:grid; grid-template-columns:24px 1fr 88px; align-items:center; gap:.4rem}
@@ -669,6 +675,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "use": "The B07 Bolt, trained to run at 2 bits (IQ2) instead of squeezed down to them after training. Everyday local agents with vision, on one 24GB card.",
    "slide": "Slid in from a parallel universe where this model was always 2-bit. Same Bolt, different physics.",
    "pop": 3,
+   "released": "2026-10-07",
    "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
    "claudeNote": "if the 2 bits hold up"
   }
@@ -703,6 +710,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "Autocomplete, classification, quick summaries, and cheap subtasks inside an agent pipeline.",
      "pop": 3,
+     "released": "2026-02-27",
      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
     }
    ],
@@ -724,6 +732,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "Everyday chat, data extraction, and simple RAG.",
      "pop": 3,
+     "released": "2026-02-27",
      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
     },
     {
@@ -731,6 +740,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "NVIDIA",
      "use": "Quick utility work: commit messages, summaries, and inline edits. Gemma 4 E4B, post-trained by NVIDIA.",
      "pop": 2,
+     "released": "2026-10-05",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
     }
    ],
@@ -751,6 +761,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Google",
      "use": "Lightweight multimodal work, including audio.",
      "pop": 2,
+     "released": "2026-05-23",
      "hf": "https://huggingface.co/google/gemma-4-12B-it"
     }
    ],
@@ -773,6 +784,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Google",
      "use": "Fast reasoning on modest hardware.",
      "pop": 2,
+     "released": "2026-03-11",
      "hf": "https://huggingface.co/google/gemma-4-26B-A4B-it"
     },
     {
@@ -780,6 +792,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Thinking Machines",
      "use": "Multimodal agents and coding. Ships as a ~20GB NVFP4 + MXFP8 checkpoint, so its 4-bit build is the original. Apache 2.0.",
      "pop": 2,
+     "released": "2026-11-17",
      "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
     }
    ],
@@ -802,6 +815,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "The best all-rounder, with vision.",
      "pop": 3,
+     "released": "2026-08-05",
      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
     },
     {
@@ -809,6 +823,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "Fast agentic and tool-use loops with a 1M-token context; reads text, images, and video. Apache 2.0.",
      "pop": 3,
+     "released": "2026-12-03",
      "hf": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
      "lookup": {"kind": "Engram", "params": "~20B", "q4": 11}
     },
@@ -817,6 +832,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Google",
      "use": "Writing, general Q&A, and multimodal tasks.",
      "pop": 2,
+     "released": "2026-03-11",
      "hf": "https://huggingface.co/google/gemma-4-31B-it"
     },
     {
@@ -824,6 +840,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Meta",
      "use": "Always-on local agents, coding, and document analysis; reads text and images.",
      "pop": 2,
+     "released": "2026-08-09",
      "hf": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
     }
    ],
@@ -845,6 +862,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "ETH Zurich & EPFL",
      "use": "Research where provenance matters: open data and training code. The last dense 70B standing.",
      "pop": 1,
+     "released": "2026-07-24",
      "hf": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B"
     }
    ],
@@ -866,6 +884,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "NVIDIA",
      "use": "Everyday local agents with vision.",
      "pop": 2,
+     "released": "2026-10-09",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
     }
    ],
@@ -889,6 +908,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Mistral",
      "use": "Reasoning, coding, and vision with a 1M-token context, on one GPU. Preview; above $1B revenue the license covers only testing and evaluation.",
      "pop": 2,
+     "released": "2026-12-16",
      "hf": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
     },
     {
@@ -896,6 +916,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "NVIDIA",
      "use": "Vision-language agents: documents, charts, and video, with a 1M-token context.",
      "pop": 2,
+     "released": "2026-10-12",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
     }
    ],
@@ -919,6 +940,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Z.ai",
      "use": "Agents and long documents; reads text, images, and video. MIT license.",
      "pop": 3,
+     "released": "2026-08-25",
      "hf": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     },
     {
@@ -926,6 +948,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Xiaomi",
      "use": "Cheap, high-volume agent loops and coding. MIT license.",
      "pop": 3,
+     "released": "2026-09-21",
      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
     }
    ],
@@ -949,6 +972,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "MiniMax",
      "use": "Coding, agents, and computer use; reads text, images, and video.",
      "pop": 3,
+     "released": "2026-10-17",
      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
     },
     {
@@ -956,6 +980,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "NVIDIA",
      "use": "General reasoning and agents; free tier on OpenRouter.",
      "pop": 3,
+     "released": "2026-06-03",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
     },
     {
@@ -963,6 +988,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "DeepSeek",
      "use": "Agentic coding at volume; reads text and images. MIT license.",
      "pop": 3,
+     "released": "2026-10-17",
      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
      "lookup": {"kind": "Engram", "params": "196B", "q4": 110}
     },
@@ -971,6 +997,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Mistral",
      "use": "Agentic coding and multi-step tasks; reads text and images, 1M-token context. Preview; above $1B revenue the license covers only testing and evaluation.",
      "pop": 2,
+     "released": "2026-12-16",
      "hf": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
     }
    ],
@@ -994,6 +1021,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Z.ai",
      "use": "Near-frontier terminal coding and cybersecurity tasks.",
      "pop": 2,
+     "released": "2026-08-25",
      "hf": "https://huggingface.co/zai-org/GLM-5.3"
     },
     {
@@ -1023,6 +1051,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Mistral",
      "use": "Mistral’s flagship: coding and agents with a 1M-token context; reads text and images.",
      "pop": 2,
+     "released": "2026-09-30",
      "hf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
     }
    ],
@@ -1047,6 +1076,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Moonshot AI",
      "use": "Frontier-class agentic coding and multimodal reasoning with a 1M-token context. Datacenter hardware only; modified-MIT license with extra terms for large commercial services.",
      "pop": 2,
+     "released": "2026-11-02",
      "hf": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     }
    ],
@@ -1200,6 +1230,14 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<div class="gem egg" tabindex="0" aria-describedby="egg-tip">${body}<span class="egg-tip" id="egg-tip" role="tooltip"><b>Containment status: stable</b>${esc(g.egg)}</span></div>`;
   };
   const signal = n => n ? `<span class="sig" role="img" aria-label="Popularity ${n} of 3">${[1,2,3].map(k => `<b class="${k<=n?"on":""}"></b>`).join("")}</span>` : "";
+  // A model's first month has no usage history yet, so it glints instead of showing a popularity guess.
+  const NEW_DAYS = 30;
+  const popOrNew = m => {
+    const t = m.released && Date.parse(m.released);
+    if (!t || Date.now() - t >= NEW_DAYS * 864e5) return signal(m.pop);
+    const day = new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
+    return `<span class="new" role="img" aria-label="New: released ${day}" title="New: released ${day}. Popularity is tracked after its first month.">${gemSvg("#BFEFF7")}NEW</span>`;
+  };
 
   // Stargate-style ring: nine chevrons, one lit per bit.
   const gateSvg = bits => `<span class="gate" aria-hidden="true"><span class="vortex"></span><svg viewBox="-12 -12 24 24"><circle class="ring" r="9.6"/>${
@@ -1217,7 +1255,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${signal(r.pop)}${link}${labTag(r.lab)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}${labTag(r.lab)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1248,7 +1286,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${signal(m.pop)}${link}${m.lab ? labTag(m.lab) : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab ? labTag(m.lab) : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
