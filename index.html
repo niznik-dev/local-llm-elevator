@@ -323,6 +323,7 @@ body{overflow-x:clip}
 .model .lab{color:var(--ink-soft); font-size:.84rem}
 .model .flag{cursor:help}
 .license{display:inline-block; margin-left:.3rem; padding:0 .35rem; border:1px solid var(--line); border-radius:3px; font:500 .66rem var(--mono); color:var(--ink-soft); vertical-align:1px; cursor:help}
+.open-data{cursor:help; margin-left:.15rem}
 .license a{color:inherit; text-decoration:none} .license.warn{border-color:var(--warn, #C77700); color:var(--warn, #C77700)}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
@@ -904,6 +905,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "ETH Zurich & EPFL",
      "use": "Research where provenance matters: open data and training code. The last dense 70B standing.",
      "license": "Apache 2.0",
+     "openData": true,
      "pop": 1,
      "released": "2026-07-24",
      "hf": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B"
@@ -961,6 +963,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "NVIDIA",
      "use": "Vision-language agents: documents, charts, and video, with a 1M-token context.",
      "license": "OpenMDW",
+     "openData": true,
      "pop": 2,
      "released": "2026-10-12",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
@@ -1029,6 +1032,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "NVIDIA",
      "use": "General reasoning and agents; free tier on OpenRouter.",
      "license": "OpenMDW",
+     "openData": true,
      "pop": 2,
      "released": "2026-06-03",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
@@ -1190,6 +1194,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const label = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
     return ` <span class="license${l.warn ? " warn" : ""}" title="${tip}">${l.warn ? "⚠ " : ""}${label}</span>`;
   };
+  const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
+  const openTag = m => m.openData ? ` <span class="open-data" role="img" aria-label="${OPEN_DATA}" title="${OPEN_DATA}">📖</span>` : "";
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
   $("updated").textContent = "Last updated " + D.updated;
@@ -1322,7 +1328,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}${labTag(r.lab)}${licTag(r.license)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}${labTag(r.lab)}${licTag(r.license)}${openTag(r)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1353,7 +1359,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}${openTag(m)}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
