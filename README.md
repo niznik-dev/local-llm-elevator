@@ -113,7 +113,7 @@ All model and device data lives in a JSON block inside `index.html`:
 | `"licenses"` | Each license once: optional `url`, a one-line `note` of its restrictions (shown as the chip's tooltip), and a `level`: `"caution"` (yellow 💰: conditions for large companies or model-access sellers, or terms you can't read) or `"danger"` (red ⛔: restricts ordinary use, e.g. non-commercial). An optional `icon` overrides the default 💰 or ⛔. Each model names its license with `"license"` |
 | `"rifts"` | Lower-bit editions of a model on a deeper floor (e.g. NVIDIA's 2-bit Bolt): `from` (the original model's `name`), `bits`, `mem` / `memLabel`, `use`, `slide`, `hf`. Each one appears as a hologram card at the depth its memory reaches, named Alpha Site, Beta Site, … in data order (append new ones; don't reorder) |
 
-To add a model, append it to the matching level's `models` array with a `"released"` date (`YYYY-MM-DD`, the Hugging Face repo's creation date works); the NEW glint and its expiry follow from it. For a model with a lookup table, place it
+To add a model, append it to the matching level's `models` array with a `"released"` date (`YYYY-MM-DD`, the Hugging Face repo's creation date works); the card shows its release month (full date on hover), and the NEW glint and its expiry follow from it. For a model with a lookup table, place it
 by its backbone and add `"lookup": {"kind": "Engram", "params": "~20B", "q4": 11}` (table size in parameters
 and approximate GB at Q4); to change the memory budget
 assumptions, edit `appsReserveGB` and `contextReserveGB`. Prices are US prices as of November 2026

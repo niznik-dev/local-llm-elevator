@@ -326,6 +326,7 @@ body{overflow-x:clip}
 .open-data{cursor:help}
 .model .meta{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin:.15rem 0 .1rem}
 .model .meta .license{margin-left:0}
+.model .meta .released{font:500 .66rem var(--mono); color:var(--ink-soft); cursor:help}
 .license a{color:inherit; text-decoration:none} .license.caution{border-color:#D4A017; background:color-mix(in srgb, #F2C230 22%, var(--paper)); color:var(--ink)}
 .license.danger{border-color:#C0392B; background:color-mix(in srgb, #E5533D 20%, var(--paper)); color:var(--ink)}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
@@ -1128,6 +1129,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "use": "Long-horizon coding and agents with a 1M-token context; reads text, images, video, and audio.",
      "license": "Muse",
      "pop": 2,
+     "released": "2026-09-15",
      "hf": "https://huggingface.co/collections/meta-models/muse-spark-open"
     }
    ],
@@ -1238,6 +1240,12 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   };
   const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
   const openTag = m => m.openData ? ` <span class="open-data" role="img" aria-label="${OPEN_DATA}" title="${OPEN_DATA}">📖</span>` : "";
+  const monthTag = m => {
+    const t = m.released && Date.parse(m.released);
+    if (!t) return "";
+    const d = new Date(t);
+    return ` <span class="released" title="Released ${esc(d.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}))}">${d.toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})}</span>`;
+  };
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
   $("updated").textContent = "Last updated " + D.updated;
@@ -1370,7 +1378,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${licTag(r.license)}${openTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${licTag(r.license)}${openTag(r)}${monthTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1401,7 +1409,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license ? `<div class="meta">${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}${openTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
