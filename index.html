@@ -320,6 +320,7 @@ body{overflow-x:clip}
 .models{display:grid; gap:.6rem}
 .model .name{font-weight:600}
 .model .lab{color:var(--ink-soft); font-size:.84rem}
+.model .flag{cursor:help}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
@@ -672,6 +673,20 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "claudeNote": "if the 2 bits hold up"
   }
  ],
+ "labs": {
+  "Alibaba": "CN",
+  "DeepSeek": "CN",
+  "ETH Zurich & EPFL": "CH",
+  "Google": "US",
+  "Meta": "US",
+  "MiniMax": "CN",
+  "Mistral": "FR",
+  "Moonshot AI": "CN",
+  "NVIDIA": "US",
+  "Thinking Machines": "US",
+  "Xiaomi": "CN",
+  "Z.ai": "CN"
+ },
  "appsReserveGB": 16,
  "contextReserveGB": 4,
  "levels": [
@@ -1075,6 +1090,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   const pct = v => Math.max(2, (Math.log(v) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN)) * 100);
   const fmt = v => v >= 1000 ? "~" + (v/1000).toFixed(1) + "TB" : "~" + v + "GB";
   const lvl = i => "B" + String(i + 1).padStart(2, "0");
+  // Windows shows flag emoji as two letters, so the country name rides along as a tooltip.
+  const REGION = new Intl.DisplayNames(["en"], {type: "region"});
+  const labTag = lab => {
+    const cc = D.labs[lab];
+    const flag = cc ? `<span class="flag" role="img" aria-label="${esc(REGION.of(cc))}" title="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
+    return ` <span class="lab">${flag}${esc(lab)}</span>`;
+  };
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
   $("updated").textContent = "Last updated " + D.updated;
@@ -1195,7 +1217,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${signal(r.pop)}${link} <span class="lab">${esc(r.lab)}</span><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${signal(r.pop)}${link}${labTag(r.lab)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1226,7 +1248,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${signal(m.pop)}${link}${m.lab ? ` <span class="lab">${esc(m.lab)}</span>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${signal(m.pop)}${link}${m.lab ? labTag(m.lab) : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){

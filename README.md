@@ -88,6 +88,7 @@ All model and device data lives in a JSON block inside `index.html`:
 | `"gpus"` | VRAM presets: `vendor` (`nvidia` or `amd`) for the dot and shirt color, `price` per card, `max` cards (with a `why` tooltip for greyed-out counts), `rigStops`, and an optional `showoff` count |
 | `"hosts"` | Rough cost of the machine around 1, 2, 4, or 8 GPUs (PC, workstation, server) |
 | `"datacenter"` | Cards for the 🏢 line, with a `url` for each name's link |
+| `"labs"` | Each lab's country as a two-letter code (`"Mistral": "FR"`), shown as a flag emoji with the country name as a tooltip. Use `"EU"` only for a multi-country EU project, not an EU-based company |
 | `"rifts"` | Lower-bit editions of a model on a deeper floor (e.g. NVIDIA's 2-bit Bolt): `from` (the original model's `name`), `bits`, `mem` / `memLabel`, `use`, `slide`, `hf`. Each one appears as a hologram card at the depth its memory reaches, named Alpha Site, Beta Site, … in data order (append new ones; don't reorder) |
 
 To add a model, append it to the matching level's `models` array. For a model with a lookup table, place it
