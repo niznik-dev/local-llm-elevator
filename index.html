@@ -1195,7 +1195,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     if (!l) return "";
     const tip = esc(`${name} license. ${l.note}`);
     const label = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
-    const icon = {caution: "⚠ ", danger: "⛔ "}[l.level] || "";
+    const icon = l.icon ? l.icon + " " : {caution: "💰 ", danger: "⛔ "}[l.level] || "";
     return ` <span class="license${l.level ? " " + l.level : ""}" title="${tip}">${icon}${label}</span>`;
   };
   const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
