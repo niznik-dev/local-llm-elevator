@@ -547,7 +547,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       <span class="aside" data-kind="vram"><b>Why a 3090 from 2020?</b> It’s still the home-LLM workhorse: 24GB per card, plentiful on the used market, and far cheaper than the hard-to-find RTX 5090. Stack two or four and you reach floors no single gaming card can.</span>
       <span class="aside" id="riftAside"><b>What’s the α?</b> Squeezing an ordinary model down to 2 bits usually breaks it, so the floors stop at 4-bit. A few models are <b>trained</b> to run at 2 or 3 bits, though, and hold up far better. They sit off the numbered floors at Stargate-style sites (Alpha, Beta, …), placed by their own memory needs and linked to the original. The 2-bit Nemotron 3.5 Bolt is the first, and it’s worth a try on a 24GB card. <button type="button" class="gate-link rift-toggle" id="riftToggle" aria-pressed="false">Hide 2-bit sites</button></span>
       <span class="aside"><b>Why gems?</b> It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.</span>
-      <span class="aside"><b>That’s… a Chaos Emerald!</b> Sorry, we’re not playing Sonic right now. It’s a plain emerald on B10, and collecting all seven won’t make your GPU go Super.</span>
+      <span class="aside"><b>That’s… a Chaos Emerald!</b> Sorry, we’re not playing Sonic right now. It’s a plain emerald on B11, and collecting all seven won’t make your GPU go Super.</span>
     </div>
   </div>
 </section>
@@ -714,6 +714,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "GLM": {"note": "Modified MIT: model-access businesses over $10B revenue need Z.ai's security review.", "level": "caution"},
   "Kimi": {"note": "Modified MIT: model-access businesses over $20M revenue need an agreement; attribution at 100M+ monthly users.", "level": "caution"},
   "MiniMax": {"note": "Non-commercial by default. Commercial use needs attribution, plus written approval above $20M a year.", "level": "danger"},
+  "Qwen Community": {"note": "Model-access and AI-assistant businesses need a separate license; attribution at 100M+ monthly users or $20M monthly revenue.", "level": "caution"},
+  "Tencent Hy": {"note": "Apache 2.0 plus terms: model-access businesses need a separate license above $50M revenue or at 100M+ monthly users.", "level": "caution"},
   "Muse": {"note": "Meta's custom Muse license; its terms sit behind a Hugging Face sign-in.", "level": "caution"}
  },
  "labs": {
@@ -726,6 +728,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "Mistral": "FR",
   "Moonshot AI": "CN",
   "NVIDIA": "US",
+  "Tencent": "CN",
   "Thinking Machines": "US",
   "Xiaomi": "CN",
   "Z.ai": "CN"
@@ -943,12 +946,12 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    }
   },
   {
-   "size": "~95–120B",
+   "size": "~95–125B",
    "kind": "MoE",
-   "q4": 73,
-   "q8": 135,
-   "q4Label": "~57–73GB",
-   "q8Label": "~100–135GB",
+   "q4": 75,
+   "q8": 138,
+   "q4Label": "~57–75GB",
+   "q8Label": "~100–138GB",
    "claude": "Sonnet 5.5",
    "chatgpt": "GPT-6.1 Sol",
    "models": [
@@ -960,6 +963,16 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "pop": 2,
      "released": "2026-12-16",
      "hf": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+     "name": "Qwen3.8-Flash-Next",
+     "lab": "Alibaba",
+     "use": "Agentic coding and long documents; reads text and images, with up to 1M tokens of context.",
+     "license": "Qwen Community",
+     "pop": 3,
+     "released": "2026-08-24",
+     "hf": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+     "lookup": {"kind": "n-gram", "params": "51B", "q4": 31}
     },
     {
      "name": "Nemotron 3.5 Super VL",
@@ -975,6 +988,30 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "gem": {
     "name": "Opal",
     "color": "url(#g-opal)"
+   }
+  },
+  {
+   "size": "~155B",
+   "kind": "MoE",
+   "q4": 93,
+   "q8": 171,
+   "claude": "Sonnet 5.5",
+   "chatgpt": "GPT-6.1 Sol",
+   "models": [
+    {
+     "name": "Hy4-flash",
+     "lab": "Tencent",
+     "use": "Agents and coding with a 1M-token context; reads text and images.",
+     "license": "Tencent Hy",
+     "pop": 3,
+     "released": "2026-11-17",
+     "hf": "https://huggingface.co/tencent/Hy4-flash",
+     "lookup": {"kind": "Engram", "params": "63.5B", "q4": 38}
+    }
+   ],
+   "gem": {
+    "name": "Imperial topaz",
+    "color": "#E0A33B"
    }
   },
   {
@@ -1355,7 +1392,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     try { localStorage.setItem(RIFT_KEY, hideRifts ? "1" : "0"); } catch {}
   });
 
-  let html = `<div class="strata" aria-hidden="true"><i class="aquifer"></i><i class="layers"></i><i class="cracks"></i><i class="magma"></i></div><div class="hq" aria-hidden="true"><i class="hq-mast"></i><span class="hq-sign">RobCo-ish</span><span class="hq-room hq-lobby"><i class="hq-desk">LLM</i><i class="hq-plant">🪴</i></span><span class="hq-room hq-office"><i class="o-stand"></i><i class="o-cello">🎻</i><i class="o-desk"></i><i class="o-mug">☕</i><i class="o-screen">END OF<br>LINE</i><i class="o-cat">🐈</i><i class="o-chair">🪑</i><i class="o-poster">N7</i></span><i class="hq-tube"><b></b><i></i></i><i class="hq-note">BRB<br>→ B14</i><i class="hq-tube-label">(Fancy Pneumatic<br>Transport)</i></div><div class="surface"><span>Ground level:<br>the lobby</span></div>`;
+  let html = `<div class="strata" aria-hidden="true"><i class="aquifer"></i><i class="layers"></i><i class="cracks"></i><i class="magma"></i></div><div class="hq" aria-hidden="true"><i class="hq-mast"></i><span class="hq-sign">RobCo-ish</span><span class="hq-room hq-lobby"><i class="hq-desk">LLM</i><i class="hq-plant">🪴</i></span><span class="hq-room hq-office"><i class="o-stand"></i><i class="o-cello">🎻</i><i class="o-desk"></i><i class="o-mug">☕</i><i class="o-screen">END OF<br>LINE</i><i class="o-cat">🐈</i><i class="o-chair">🪑</i><i class="o-poster">N7</i></span><i class="hq-tube"><b></b><i></i></i><i class="hq-note">BRB<br>→ B15</i><i class="hq-tube-label">(Fancy Pneumatic<br>Transport)</i></div><div class="surface"><span>Ground level:<br>the lobby</span></div>`;
   D.levels.forEach((l, i) => {
     const models = l.models.map(m => {
       const u = hfUrl(m.hf);
