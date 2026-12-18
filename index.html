@@ -26,8 +26,8 @@
   --warn:#C98A00; --warn-soft:#FBF0D2;
   --no-soft:#E8EAED;
   --q4:#3A86C8; --q8:#1E4E7A;
-  --d24:#6F9CC4; --d24s:#E2ECF5;
-  --d32:#C98271; --d32s:#F8E6E1;
+  --d24:#C98271; --d24s:#F8E6E1;
+  --d48:#8E7CC3; --d48s:#ECE7F7;
   --d64:#C9A227; --d64s:#F7EFD3;
   --d128:#B9BFC7; --d128s:#F1F2F4;
   --d256:#7F8791; --d256s:#E2E5E8;
@@ -50,7 +50,7 @@
     --shaft:#0B0D0F; --cable:#4A525A;
     --ok-soft:#173528; --warn-soft:#3A2E10; --no-soft:#22272C;
     --q4:#5FA6E3; --q8:#9CC6EE; --rift:#5CC8FF; --rift-glow:#B8ECFF; --chevron:#FF8A3D;
-    --d24:#9CC3E6; --d24s:#22303C; --d32:#E8A89C; --d32s:#3E2925; --d64:#E3C25A; --d64s:#3A3115;
+    --d24:#E8A89C; --d24s:#3E2925; --d48:#B3A4E6; --d48s:#2C2640; --d64:#E3C25A; --d64s:#3A3115;
     --d128:#E2E5E9; --d128s:#2C3137; --d256:#9AA1AB; --d256s:#262A30; --d512:#5D646D; --d512s:#1E2227;
       --grass:#3F5223; --topsoil:#2E2117; --soil:#3D2C1E; --clay:#54402D; --rock:#3A3C3E; --rock-deep:#26292C; --mantle:#7A2E12; --mantle-hot:#C9682A; --water:#2E6A90;
   }
@@ -63,7 +63,7 @@
   --shaft:#0B0D0F; --cable:#4A525A;
   --ok-soft:#173528; --warn-soft:#3A2E10; --no-soft:#22272C;
   --q4:#5FA6E3; --q8:#9CC6EE; --rift:#5CC8FF; --rift-glow:#B8ECFF; --chevron:#FF8A3D;
-  --d24:#9CC3E6; --d24s:#22303C; --d32:#E8A89C; --d32s:#3E2925; --d64:#E3C25A; --d64s:#3A3115;
+  --d24:#E8A89C; --d24s:#3E2925; --d48:#B3A4E6; --d48s:#2C2640; --d64:#E3C25A; --d64s:#3A3115;
   --d128:#E2E5E9; --d128s:#2C3137; --d256:#9AA1AB; --d256s:#262A30; --d512:#5D646D; --d512s:#1E2227;
   --grass:#3F5223; --topsoil:#2E2117; --soil:#3D2C1E; --clay:#54402D; --rock:#3A3C3E; --rock-deep:#26292C; --mantle:#7A2E12; --mantle-hot:#C9682A; --water:#2E6A90;
 }
@@ -537,7 +537,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       <span>Solid box: last stop. Dashed box: recommended stop for multitasking.</span>
       <span class="dev" id="devLegend"></span>
       <span class="aside" data-kind="unified"><b>Why hearts?</b> Unicode has no Mac Studio emoji, so the Studios get hearts shaded like their stops: 🤍 🩶 🖤. At 128GB they take turns with ❤️ Strix Halo and 💚 DGX Spark. Every machine here is loved equally; some just hold more.</span>
-      <span class="aside" data-kind="unified"><b>Why laptops, then Studios?</b> Up through 64GB, a laptop is the popular choice, so the shallow stops are MacBooks: a 🪶 Air and two 💻 Pros. Past that, most people who want more memory buy a desk machine, so the deep end switches to Mac Studios.</span>
+      <span class="aside" data-kind="unified"><b>Why laptops, then Studios?</b> Up through 64GB, a laptop is the popular choice, so the shallow stops are 16-inch 💻 MacBook Pros: the biggest fans and battery of any MacBook, which matters when a model keeps the GPU busy for minutes. (No Airs here: with no fan, they slow down under a long run.) Past that, most people who want more memory buy a desk machine, so the deep end switches to Mac Studios.</span>
       <span class="aside" data-kind="vram"><b>Why a 3090 from 2020?</b> It’s still the home-LLM workhorse: 24GB per card, plentiful on the used market, and far cheaper than the hard-to-find RTX 5090. Stack two or four and you reach floors no single gaming card can.</span>
       <span class="aside" id="riftAside"><b>What’s the α?</b> Squeezing an ordinary model down to 2 bits usually breaks it, so the floors stop at 4-bit. A few models are <b>trained</b> to run at 2 or 3 bits, though, and hold up far better. They sit off the numbered floors at Stargate-style sites (Alpha, Beta, …), placed by their own memory needs and linked to the original. The 2-bit Nemotron 3.5 Bolt is the first, and it’s worth a try on a 24GB card. <button type="button" class="gate-link rift-toggle" id="riftToggle" aria-pressed="false">Hide 2-bit sites</button></span>
       <span class="aside"><b>Why gems?</b> It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.</span>
@@ -585,31 +585,31 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
  "updated": "December 18, 2026",
  "devices": [
   {
-   "name": "24GB MacBook Air",
-   "short": "24GB 🪶",
+   "name": "24GB MacBook Pro 16″",
+   "short": "24GB 💻",
    "ram": 24,
-   "price": 1800,
-   "priceEst": true,
+   "price": 3400,
    "usable": 16,
    "raised": 19,
    "laptop": true,
    "color": "d24"
   },
   {
-   "name": "32GB MacBook Pro",
-   "short": "32GB 💻",
-   "ram": 32,
-   "price": 3500,
-   "usable": 21,
-   "raised": 26,
+   "name": "48GB MacBook Pro 16″",
+   "short": "48GB 💻",
+   "ram": 48,
+   "price": 4000,
+   "usable": 36,
+   "raised": 39,
    "laptop": true,
-   "color": "d32"
+   "color": "d48"
   },
   {
-   "name": "64GB MacBook Pro",
+   "name": "64GB MacBook Pro 16″",
    "short": "64GB 💻",
    "ram": 64,
-   "price": 6000,
+   "price": 5600,
+   "priceEst": true,
    "usable": 52,
    "raised": 56,
    "laptop": true,
