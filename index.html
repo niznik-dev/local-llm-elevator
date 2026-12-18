@@ -324,7 +324,8 @@ body{overflow-x:clip}
 .model .flag{cursor:help}
 .license{display:inline-block; margin-left:.3rem; padding:0 .35rem; border:1px solid var(--line); border-radius:3px; font:500 .66rem var(--mono); color:var(--ink-soft); vertical-align:1px; cursor:help}
 .open-data{cursor:help; margin-left:.15rem}
-.license a{color:inherit; text-decoration:none} .license.warn{border-color:var(--warn, #C77700); color:var(--warn, #C77700)}
+.license a{color:inherit; text-decoration:none} .license.caution{border-color:#D4A017; background:color-mix(in srgb, #F2C230 22%, var(--paper)); color:var(--ink)}
+.license.danger{border-color:#C0392B; background:color-mix(in srgb, #E5533D 20%, var(--paper)); color:var(--ink)}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
@@ -706,12 +707,12 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "Apache 2.0": {"url": "https://www.apache.org/licenses/LICENSE-2.0", "note": "Permissive: use, modify, and sell freely."},
   "MIT": {"url": "https://opensource.org/license/mit", "note": "Permissive: use, modify, and sell freely."},
   "OpenMDW": {"url": "https://openmdw.ai/license/1-1/", "note": "Permissive (OpenMDW 1.1): use, modify, and sell freely."},
-  "Mistral 5": {"note": "Modified MIT: a commercial license is needed above $1B revenue or to sell model access; internal testing is exempt."},
-  "Mistral": {"note": "Modified MIT: a commercial license is needed to sell model access."},
-  "GLM": {"note": "Modified MIT: model-access businesses over $10B revenue need Z.ai's security review."},
-  "Kimi": {"note": "Modified MIT: model-access businesses over $20M revenue need an agreement; attribution at 100M+ monthly users."},
-  "MiniMax": {"note": "Non-commercial by default. Commercial use needs attribution, plus written approval above $20M a year.", "warn": true},
-  "Muse": {"note": "Meta's custom Muse license; its terms sit behind a Hugging Face sign-in."}
+  "Mistral 5": {"note": "Modified MIT: a commercial license is needed above $1B revenue or to sell model access; internal testing is exempt.", "level": "caution"},
+  "Mistral": {"note": "Modified MIT: a commercial license is needed to sell model access.", "level": "caution"},
+  "GLM": {"note": "Modified MIT: model-access businesses over $10B revenue need Z.ai's security review.", "level": "caution"},
+  "Kimi": {"note": "Modified MIT: model-access businesses over $20M revenue need an agreement; attribution at 100M+ monthly users.", "level": "caution"},
+  "MiniMax": {"note": "Non-commercial by default. Commercial use needs attribution, plus written approval above $20M a year.", "level": "danger"},
+  "Muse": {"note": "Meta's custom Muse license; its terms sit behind a Hugging Face sign-in.", "level": "caution"}
  },
  "labs": {
   "Alibaba": "CN",
@@ -1192,7 +1193,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     if (!l) return "";
     const tip = esc(`${name} license. ${l.note}`);
     const label = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
-    return ` <span class="license${l.warn ? " warn" : ""}" title="${tip}">${l.warn ? "⚠ " : ""}${label}</span>`;
+    const icon = {caution: "⚠ ", danger: "⛔ "}[l.level] || "";
+    return ` <span class="license${l.level ? " " + l.level : ""}" title="${tip}">${icon}${label}</span>`;
   };
   const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
   const openTag = m => m.openData ? ` <span class="open-data" role="img" aria-label="${OPEN_DATA}" title="${OPEN_DATA}">📖</span>` : "";
