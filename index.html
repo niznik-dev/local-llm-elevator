@@ -26,7 +26,8 @@
   --warn:#C98A00; --warn-soft:#FBF0D2;
   --no-soft:#E8EAED;
   --q4:#3A86C8; --q8:#1E4E7A;
-  --d32:#C98271; --d32s:#F8E6E1;
+  --d24:#C98271; --d24s:#F8E6E1;
+  --d48:#8E7CC3; --d48s:#ECE7F7;
   --d64:#C9A227; --d64s:#F7EFD3;
   --d128:#B9BFC7; --d128s:#F1F2F4;
   --d256:#7F8791; --d256s:#E2E5E8;
@@ -49,7 +50,7 @@
     --shaft:#0B0D0F; --cable:#4A525A;
     --ok-soft:#173528; --warn-soft:#3A2E10; --no-soft:#22272C;
     --q4:#5FA6E3; --q8:#9CC6EE; --rift:#5CC8FF; --rift-glow:#B8ECFF; --chevron:#FF8A3D;
-    --d32:#E8A89C; --d32s:#3E2925; --d64:#E3C25A; --d64s:#3A3115;
+    --d24:#E8A89C; --d24s:#3E2925; --d48:#B3A4E6; --d48s:#2C2640; --d64:#E3C25A; --d64s:#3A3115;
     --d128:#E2E5E9; --d128s:#2C3137; --d256:#9AA1AB; --d256s:#262A30; --d512:#5D646D; --d512s:#1E2227;
       --grass:#3F5223; --topsoil:#2E2117; --soil:#3D2C1E; --clay:#54402D; --rock:#3A3C3E; --rock-deep:#26292C; --mantle:#7A2E12; --mantle-hot:#C9682A; --water:#2E6A90;
   }
@@ -62,7 +63,7 @@
   --shaft:#0B0D0F; --cable:#4A525A;
   --ok-soft:#173528; --warn-soft:#3A2E10; --no-soft:#22272C;
   --q4:#5FA6E3; --q8:#9CC6EE; --rift:#5CC8FF; --rift-glow:#B8ECFF; --chevron:#FF8A3D;
-  --d32:#E8A89C; --d32s:#3E2925; --d64:#E3C25A; --d64s:#3A3115;
+  --d24:#E8A89C; --d24s:#3E2925; --d48:#B3A4E6; --d48s:#2C2640; --d64:#E3C25A; --d64s:#3A3115;
   --d128:#E2E5E9; --d128s:#2C3137; --d256:#9AA1AB; --d256s:#262A30; --d512:#5D646D; --d512s:#1E2227;
   --grass:#3F5223; --topsoil:#2E2117; --soil:#3D2C1E; --clay:#54402D; --rock:#3A3C3E; --rock-deep:#26292C; --mantle:#7A2E12; --mantle-hot:#C9682A; --water:#2E6A90;
 }
@@ -320,6 +321,7 @@ body{overflow-x:clip}
 .models{display:grid; gap:.6rem}
 .model .name{font-weight:600}
 .model .lab{color:var(--ink-soft); font-size:.84rem}
+.model .flag{cursor:help}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
@@ -330,6 +332,12 @@ body{overflow-x:clip}
 .sig b{display:block; width:4px; border-radius:1px; background:var(--line)}
 .sig b:nth-child(1){height:5px} .sig b:nth-child(2){height:8px} .sig b:nth-child(3){height:12px}
 .sig b.on{background:var(--ink)}
+.new{position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:.2rem; margin-left:.35rem; padding:0 .4rem 0 .3rem; border-radius:999px; vertical-align:1px;
+  font:700 .62rem var(--mono); letter-spacing:.06em; color:var(--ink); background:color-mix(in srgb, var(--you) 18%, var(--paper)); cursor:help}
+.new svg{width:10px; height:10px}
+.new::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); transform:translateX(-120%)}
+@media (prefers-reduced-motion: no-preference){.new::after{animation:glint 4.5s ease-in-out infinite}}
+@keyframes glint{0%,70%{transform:translateX(-120%)} 100%{transform:translateX(120%)}}
 
 .mem{display:grid; gap:.35rem; font-size:.8rem}
 .bar{display:grid; grid-template-columns:24px 1fr 88px; align-items:center; gap:.4rem}
@@ -529,6 +537,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       <span>Solid box: last stop. Dashed box: recommended stop for multitasking.</span>
       <span class="dev" id="devLegend"></span>
       <span class="aside" data-kind="unified"><b>Why hearts?</b> Unicode has no Mac Studio emoji, so the Studios get hearts shaded like their stops: 🤍 🩶 🖤. At 128GB they take turns with ❤️ Strix Halo and 💚 DGX Spark. Every machine here is loved equally; some just hold more.</span>
+      <span class="aside" data-kind="unified"><b>Why laptops, then Studios?</b> Up through 64GB, a laptop is the popular choice, so the shallow stops are 16-inch 💻 MacBook Pros: the biggest fans and battery of any MacBook, which matters when a model keeps the GPU busy for minutes. (No Airs here: with no fan, they slow down under a long run.) Past that, most people who want more memory buy a desk machine, so the deep end switches to Mac Studios.</span>
       <span class="aside" data-kind="vram"><b>Why a 3090 from 2020?</b> It’s still the home-LLM workhorse: 24GB per card, plentiful on the used market, and far cheaper than the hard-to-find RTX 5090. Stack two or four and you reach floors no single gaming card can.</span>
       <span class="aside" id="riftAside"><b>What’s the α?</b> Squeezing an ordinary model down to 2 bits usually breaks it, so the floors stop at 4-bit. A few models are <b>trained</b> to run at 2 or 3 bits, though, and hold up far better. They sit off the numbered floors at Stargate-style sites (Alpha, Beta, …), placed by their own memory needs and linked to the original. The 2-bit Nemotron 3.5 Bolt is the first, and it’s worth a try on a 24GB card. <button type="button" class="gate-link rift-toggle" id="riftToggle" aria-pressed="false">Hide 2-bit sites</button></span>
       <span class="aside"><b>Why gems?</b> It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.</span>
@@ -573,23 +582,34 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 <!-- Data lives here so it can be lifted into a JSON file for pull requests. -->
 <script id="model-data" type="application/json">
 {
- "updated": "December 11, 2026",
+ "updated": "December 18, 2026",
  "devices": [
   {
-   "name": "32GB MacBook Pro",
-   "short": "32GB 💻",
-   "ram": 32,
-   "price": 3500,
-   "usable": 21,
-   "raised": 26,
+   "name": "24GB MacBook Pro 16″",
+   "short": "24GB 💻",
+   "ram": 24,
+   "price": 3400,
+   "usable": 16,
+   "raised": 19,
    "laptop": true,
-   "color": "d32"
+   "color": "d24"
   },
   {
-   "name": "64GB MacBook Pro",
+   "name": "48GB MacBook Pro 16″",
+   "short": "48GB 💻",
+   "ram": 48,
+   "price": 4000,
+   "usable": 36,
+   "raised": 39,
+   "laptop": true,
+   "color": "d48"
+  },
+  {
+   "name": "64GB MacBook Pro 16″",
    "short": "64GB 💻",
    "ram": 64,
-   "price": 6000,
+   "price": 5600,
+   "priceEst": true,
    "usable": 52,
    "raised": 56,
    "laptop": true,
@@ -626,6 +646,11 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "color": "d512",
    "cluster": [2, 4]
   }
+ ],
+ "macMinis": [
+  {"name": "24GB Mac mini", "chip": "M6", "ram": 24, "usable": 16, "price": 1099},
+  {"name": "48GB Mac mini", "chip": "M5 Pro", "ram": 48, "usable": 36, "price": 2299},
+  {"name": "64GB Mac mini", "chip": "M5 Pro", "ram": 64, "usable": 52, "price": 2699}
  ],
  "minis": [
   {"name": "128GB Strix Halo mini PC", "short": "Strix Halo", "icon": "❤️", "vendor": "amd", "ram": 128, "usable": 96, "price": 3600,
@@ -667,11 +692,26 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "memLabel": "~21–22GB",
    "use": "The B07 Bolt, trained to run at 2 bits (IQ2) instead of squeezed down to them after training. Everyday local agents with vision, on one 24GB card.",
    "slide": "Slid in from a parallel universe where this model was always 2-bit. Same Bolt, different physics.",
-   "pop": 3,
+   "pop": 2,
+   "released": "2026-10-07",
    "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
    "claudeNote": "if the 2 bits hold up"
   }
  ],
+ "labs": {
+  "Alibaba": "CN",
+  "DeepSeek": "CN",
+  "ETH Zurich & EPFL": "CH",
+  "Google": "US",
+  "Meta": "US",
+  "MiniMax": "CN",
+  "Mistral": "FR",
+  "Moonshot AI": "CN",
+  "NVIDIA": "US",
+  "Thinking Machines": "US",
+  "Xiaomi": "CN",
+  "Z.ai": "CN"
+ },
  "appsReserveGB": 16,
  "contextReserveGB": 4,
  "levels": [
@@ -688,6 +728,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "Autocomplete, classification, quick summaries, and cheap subtasks inside an agent pipeline.",
      "pop": 3,
+     "released": "2026-02-27",
      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
     }
    ],
@@ -709,7 +750,16 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "Everyday chat, data extraction, and simple RAG.",
      "pop": 3,
+     "released": "2026-02-27",
      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
+    },
+    {
+     "name": "Nemotron 3.5 Bolt E4B",
+     "lab": "NVIDIA",
+     "use": "Quick utility work: commit messages, summaries, and inline edits. Gemma 4 E4B, post-trained by NVIDIA.",
+     "pop": 2,
+     "released": "2026-10-05",
+     "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
     }
    ],
    "gem": {
@@ -729,6 +779,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Google",
      "use": "Lightweight multimodal work, including audio.",
      "pop": 2,
+     "released": "2026-05-23",
      "hf": "https://huggingface.co/google/gemma-4-12B-it"
     }
    ],
@@ -750,14 +801,16 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Gemma 4 26B-A4B",
      "lab": "Google",
      "use": "Fast reasoning on modest hardware.",
-     "pop": 2,
+     "pop": 3,
+     "released": "2026-03-11",
      "hf": "https://huggingface.co/google/gemma-4-26B-A4B-it"
     },
     {
      "name": "Inkling 2 Mini",
      "lab": "Thinking Machines",
      "use": "Multimodal agents and coding. Ships as a ~20GB NVFP4 + MXFP8 checkpoint, so its 4-bit build is the original. Apache 2.0.",
-     "pop": 2,
+     "pop": 3,
+     "released": "2026-11-17",
      "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
     }
    ],
@@ -780,6 +833,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "The best all-rounder, with vision.",
      "pop": 3,
+     "released": "2026-08-05",
      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
     },
     {
@@ -787,6 +841,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Alibaba",
      "use": "Fast agentic and tool-use loops with a 1M-token context; reads text, images, and video. Apache 2.0.",
      "pop": 3,
+     "released": "2026-12-03",
      "hf": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
      "lookup": {"kind": "Engram", "params": "~20B", "q4": 11}
     },
@@ -795,6 +850,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Google",
      "use": "Writing, general Q&A, and multimodal tasks.",
      "pop": 2,
+     "released": "2026-03-11",
      "hf": "https://huggingface.co/google/gemma-4-31B-it"
     },
     {
@@ -802,6 +858,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Meta",
      "use": "Always-on local agents, coding, and document analysis; reads text and images.",
      "pop": 2,
+     "released": "2026-08-09",
      "hf": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
     }
    ],
@@ -823,6 +880,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "ETH Zurich & EPFL",
      "use": "Research where provenance matters: open data and training code. The last dense 70B standing.",
      "pop": 1,
+     "released": "2026-07-24",
      "hf": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B"
     }
    ],
@@ -840,17 +898,11 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "chatgpt": "GPT-6.1 Sol",
    "models": [
     {
-     "name": "Qwen3-Coder-Next",
-     "lab": "Alibaba",
-     "use": "Agentic coding in harnesses like Claude Code or Cline.",
-     "pop": 2,
-     "hf": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
-    },
-    {
      "name": "Nemotron 3.5 Bolt",
      "lab": "NVIDIA",
      "use": "Everyday local agents with vision.",
      "pop": 2,
+     "released": "2026-10-09",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
     }
    ],
@@ -860,35 +912,30 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    }
   },
   {
-   "size": "~120B",
+   "size": "~95–120B",
    "kind": "MoE",
    "q4": 73,
    "q8": 135,
-   "q4Label": "~65–73GB",
-   "q8Label": "~125–135GB",
+   "q4Label": "~57–73GB",
+   "q8Label": "~100–135GB",
    "claude": "Sonnet 5.5",
    "chatgpt": "GPT-6.1 Sol",
    "models": [
     {
-     "name": "Qwen3.5-122B-A10B",
-     "lab": "Alibaba",
-     "use": "Multilingual, multimodal generalist.",
+     "name": "NemoChonk Nano (Mistral 5 Nano)",
+     "lab": "Mistral",
+     "use": "Reasoning, coding, and vision with a 1M-token context, on one GPU. Preview; above $1B revenue the license covers only testing and evaluation.",
      "pop": 2,
-     "hf": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+     "released": "2026-12-16",
+     "hf": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
     },
     {
      "name": "Nemotron 3.5 Super VL",
      "lab": "NVIDIA",
      "use": "Vision-language agents: documents, charts, and video, with a 1M-token context.",
      "pop": 2,
+     "released": "2026-10-12",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
-    },
-    {
-     "name": "Mistral Small 4",
-     "lab": "Mistral",
-     "use": "Instruct, reasoning, and coding in one model.",
-     "pop": 1,
-     "hf": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
     }
    ],
    "gem": {
@@ -911,13 +958,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Z.ai",
      "use": "Agents and long documents; reads text, images, and video. MIT license.",
      "pop": 3,
+     "released": "2026-08-25",
      "hf": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     },
     {
      "name": "MiMo-V2.6-Flash",
      "lab": "Xiaomi",
      "use": "Cheap, high-volume agent loops and coding. MIT license.",
-     "pop": 3,
+     "pop": 1,
+     "released": "2026-09-21",
      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
     }
    ],
@@ -927,7 +976,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    }
   },
   {
-   "size": "~430–550B",
+   "size": "~420–550B",
    "kind": "MoE",
    "q4": 315,
    "q8": 605,
@@ -940,14 +989,16 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "MiniMax M3.1 Flash",
      "lab": "MiniMax",
      "use": "Coding, agents, and computer use; reads text, images, and video.",
-     "pop": 3,
+     "pop": 2,
+     "released": "2026-10-17",
      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
     },
     {
      "name": "Nemotron 3 Ultra",
      "lab": "NVIDIA",
      "use": "General reasoning and agents; free tier on OpenRouter.",
-     "pop": 3,
+     "pop": 2,
+     "released": "2026-06-03",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
     },
     {
@@ -955,8 +1006,17 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "DeepSeek",
      "use": "Agentic coding at volume; reads text and images. MIT license.",
      "pop": 3,
+     "released": "2026-10-17",
      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
      "lookup": {"kind": "Engram", "params": "196B", "q4": 110}
+    },
+    {
+     "name": "NemoChonk Flash (Mistral 5 Flash)",
+     "lab": "Mistral",
+     "use": "Agentic coding and multi-step tasks; reads text and images, 1M-token context. Preview; above $1B revenue the license covers only testing and evaluation.",
+     "pop": 2,
+     "released": "2026-12-16",
+     "hf": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
     }
    ],
    "gem": {
@@ -979,6 +1039,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Z.ai",
      "use": "Near-frontier terminal coding and cybersecurity tasks.",
      "pop": 2,
+     "released": "2026-08-25",
      "hf": "https://huggingface.co/zai-org/GLM-5.3"
     },
     {
@@ -1008,6 +1069,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "lab": "Mistral",
      "use": "Mistral’s flagship: coding and agents with a 1M-token context; reads text and images.",
      "pop": 2,
+     "released": "2026-09-30",
      "hf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
     }
    ],
@@ -1031,7 +1093,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Kimi K3.1 Pro",
      "lab": "Moonshot AI",
      "use": "Frontier-class agentic coding and multimodal reasoning with a 1M-token context. Datacenter hardware only; modified-MIT license with extra terms for large commercial services.",
-     "pop": 2,
+     "pop": 3,
+     "released": "2026-11-02",
      "hf": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
     }
    ],
@@ -1075,6 +1138,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   const pct = v => Math.max(2, (Math.log(v) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN)) * 100);
   const fmt = v => v >= 1000 ? "~" + (v/1000).toFixed(1) + "TB" : "~" + v + "GB";
   const lvl = i => "B" + String(i + 1).padStart(2, "0");
+  // Windows shows flag emoji as two letters, so the country name rides along as a tooltip.
+  const REGION = new Intl.DisplayNames(["en"], {type: "region"});
+  const labTag = lab => {
+    const cc = D.labs[lab];
+    const flag = cc ? `<span class="flag" role="img" aria-label="${esc(REGION.of(cc))}" title="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
+    return ` <span class="lab">${flag}${esc(lab)}</span>`;
+  };
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
   $("updated").textContent = "Last updated " + D.updated;
@@ -1140,6 +1210,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   }))).sort((a, b) => a.usable - b.usable);
   // Cheapest way to hold a floor's Q4 weights, within one kind of memory (default limits, no tuning).
   const UNI = [...D.devices.map(d => ({label:d.name, usable:d.usable, price:d.price, gb:d.ram})),
+    ...D.macMinis.map(m => ({label:m.name, usable:m.usable, price:m.price, gb:m.ram, desk:true})),
     ...D.minis.map(m => ({label:m.short, usable:m.usable, price:m.price, gb:m.ram})),
     ...D.devices.flatMap(d => (d.cluster || []).map(n => ({label:`${n}× ${d.name}`, usable:d.usable * n, price:d.price * n, gb:d.ram * n, theory:true})))];
   function cheapest(k, v){
@@ -1149,7 +1220,10 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const best = (k === "unified" ? UNI : RIGS).filter(o => o.usable >= v && o.price).sort((a, b) => total(a) - total(b))[0];
     // Default limits pick the setup; if a single Mac could stretch to this floor with a raised limit, say so.
     const stretch = k === "unified" && best && D.devices.find(d => d.usable < v && v <= d.raised && d.price < best.price);
-    const notes = [best?.theory && "theoretical: a Thunderbolt 5 cluster", stretch && `or a single ${stretch.name} with a raised limit`].filter(Boolean);
+    // A desktop win still names the laptop that reaches the same floor, since that's the comparison most readers want.
+    const laptop = best?.desk && D.devices.filter(d => d.laptop && d.usable >= v).sort((a, b) => a.price - b.price)[0];
+    const notes = [best?.theory && "theoretical: a Thunderbolt 5 cluster", stretch && `or a single ${stretch.name} with a raised limit`,
+      laptop && `as a laptop: ${laptop.name}, $${laptop.price.toLocaleString("en-US")}`].filter(Boolean);
     const inner = !best ? (k === "unified" ? "No single machine, or even four" : "Needs a data center")
       : `<b>${esc(best.label)}</b>${/\d+GB/.test(best.label) ? "" : `&nbsp;<small>${best.gb}GB</small>`}${best.hot ? "&nbsp;🔥" : ""} · <span class="usd">$${best.price.toLocaleString("en-US")}</span>${k === "vram" ? ` <small>+ ~$${host(best).price.toLocaleString("en-US")} for the ${host(best).what}</small>` : ""}${notes.length ? ` <small>(${notes.join("; ")})</small>` : ""}`;
     return `<div class="cheap" data-kind="${k}">Cheapest option: ${inner}</div>`;
@@ -1178,6 +1252,14 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<div class="gem egg" tabindex="0" aria-describedby="egg-tip">${body}<span class="egg-tip" id="egg-tip" role="tooltip"><b>Containment status: stable</b>${esc(g.egg)}</span></div>`;
   };
   const signal = n => n ? `<span class="sig" role="img" aria-label="Popularity ${n} of 3">${[1,2,3].map(k => `<b class="${k<=n?"on":""}"></b>`).join("")}</span>` : "";
+  // A model's first month has no usage history yet, so it glints instead of showing a popularity guess.
+  const NEW_DAYS = 30;
+  const popOrNew = m => {
+    const t = m.released && Date.parse(m.released);
+    if (!t || Date.now() - t >= NEW_DAYS * 864e5) return signal(m.pop);
+    const day = new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
+    return `<span class="new" role="img" aria-label="New: released ${day}" title="New: released ${day}. Popularity is tracked after its first month.">${gemSvg("#BFEFF7")}NEW</span>`;
+  };
 
   // Stargate-style ring: nine chevrons, one lit per bit.
   const gateSvg = bits => `<span class="gate" aria-hidden="true"><span class="vortex"></span><svg viewBox="-12 -12 24 24"><circle class="ring" r="9.6"/>${
@@ -1195,7 +1277,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${signal(r.pop)}${link} <span class="lab">${esc(r.lab)}</span><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}${labTag(r.lab)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1226,7 +1308,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${signal(m.pop)}${link}${m.lab ? ` <span class="lab">${esc(m.lab)}</span>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab ? labTag(m.lab) : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
