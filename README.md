@@ -39,7 +39,7 @@ count). Hover it for where the number comes from.
 | Field | Meaning |
 |---|---|
 | **Q4 / Q8 memory** | Approximate weight footprint at 4-bit and 8-bit quantization |
-| **Models** | Notable open-weight releases from the past year at that size, linked to Hugging Face |
+| **Models** | Notable open-weight releases at that size (see "Adding and retiring models"), linked to Hugging Face |
 | **Fit pills** | The smallest reference machine that holds the Q4 / Q8 weights. Unified mode names Macs and mini PCs; VRAM mode names card setups with their total VRAM. Setups with equal room take turns. Past a single Mac, clustered 512GB Studios (Thunderbolt 5 RDMA, macOS 26.2+) appear as dashed *theoretical* pills |
 | **Cheapest option** | The least expensive setup that holds the Q4 weights at default limits, within the current memory mode (a card isn't compared to a whole computer). GPU setups rank by cards plus host machine and show both, e.g. `$2,400 + ~$2,000 for the PC`; Mac clusters are marked theoretical. Mac minis compete here too (they get no stops or pills); when one wins, the line also names the tracked MacBook that reaches the same floor, and its price |
 | **🏢 Data center** | How many 80GB H100s or ~180GB B200s hold the 8-bit (FP8) weights, at 90% usable per card (minimums, not deployment-shaped counts) |
@@ -67,6 +67,12 @@ Rough and open to change (last audited December 18, 2026). "Combined" means the 
 | ▮ 1 | Under about 100K combined, and not in OpenRouter's top 10 |
 
 Judgment can override a borderline case; note why in the commit.
+
+### Adding and retiring models
+
+- **Add:** released in the past 6 months and Popularity 2 or higher (or too new to judge, in which case it glints NEW).
+- **Retire:** a model older than 6 months goes only when its floor has newer alternatives, so no floor empties out.
+  A model can also go earlier when something better replaces it or it underperforms in our own testing.
 
 ## Rules of thumb
 
