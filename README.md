@@ -103,6 +103,7 @@ All model and device data lives in a JSON block inside `index.html`:
 | `"hosts"` | Rough cost of the machine around 1, 2, 4, or 8 GPUs (PC, workstation, server) |
 | `"datacenter"` | Cards for the 🏢 line, with a `url` for each name's link |
 | `"labs"` | Each lab's country as a two-letter code (`"Mistral": "FR"`), shown as a flag emoji with the country name as a tooltip. Use `"EU"` only for a multi-country EU project, not an EU-based company |
+| `"licenses"` | Each license once: optional `url`, a one-line `note` of its restrictions (shown as the chip's tooltip), and `warn` for the restrictive ones. Each model names its license with `"license"` |
 | `"rifts"` | Lower-bit editions of a model on a deeper floor (e.g. NVIDIA's 2-bit Bolt): `from` (the original model's `name`), `bits`, `mem` / `memLabel`, `use`, `slide`, `hf`. Each one appears as a hologram card at the depth its memory reaches, named Alpha Site, Beta Site, … in data order (append new ones; don't reorder) |
 
 To add a model, append it to the matching level's `models` array with a `"released"` date (`YYYY-MM-DD`, the Hugging Face repo's creation date works); the NEW glint and its expiry follow from it. For a model with a lookup table, place it
