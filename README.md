@@ -46,13 +46,26 @@ count). Hover it for where the number comes from.
 | **Comparable Claude model** | The Claude tier you'd reach for on the same kind of task (not a claim of equal performance) |
 | **Comparable ChatGPT model** | The same idea for OpenAI's API tiers (GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra) |
 | **💾 Lookup memory** | Some models (Qwen4, DeepSeek V4.1 Flash) pair a backbone with a large lookup table such as DeepSeek's Engram. Each token reads only a few of its rows, so it needn't sit in GPU memory: spare RAM or even the SSD will do. Floors place these models by **backbone only**, the minimum that must fit in GPU-like memory, and a 💾 note gives the table's size, which is mostly a disk-space cost |
-| **Popularity** | A rough three-step signal from OpenRouter token usage and Hugging Face downloads. A model released in the past 30 days shows a glinting **NEW** gem instead, until it has a month of usage to judge |
+| **Popularity** | A rough three-step signal from OpenRouter token usage and Hugging Face downloads (thresholds below). A model released in the past 30 days shows a glinting **NEW** gem instead, until it has a month of usage to judge |
 | **Alpha Site (rifts)** | Off the numbered floors, like Stargate's off-world bases. A model built to run at 2 or 3 bits (trained that way, not squeezed down after training) is a hologram of its original, placed by its own memory footprint. Its gate lights one chevron per bit and links back to the original floor. Shown by default; **Hide 2-bit sites** in *Reading the shaft* hides them (remembered per browser) |
 | **Gem** | Decoration. It's a mine shaft, so gems get roughly pricier the deeper you go (quartz to red diamond, then antimatter). They say nothing about the model |
 
 Reference stops are shown for 32GB and 64GB MacBook Pros (💻) and 128 / 256 / 512GB Mac Studios (🤍 🩶 🖤), plus 128GB Strix Halo (❤️) and DGX Spark (💚) mini PCs, which take turns with the 128GB Studio in the fit pills. In VRAM mode those stops swap out for one per GPU preset, plus a stop for every multi-card count the selector allows (2× RX 9070 XT; 2× and 4× RTX 3090 and 5090), and one 8× RTX 5090 🔥 stop that's deliberately left out of the picker. A
 **solid** box is the last floor that fits; a **dashed** box is the recommended stop if you want to keep
 other apps open.
+
+### Popularity thresholds
+
+Rough and open to change (last audited December 18, 2026). "Combined" means the official Hugging Face repo's
+30-day downloads plus those of its quantized derivatives (`base_model:quantized:<repo>`).
+
+| Signal | When |
+|---|---|
+| ▮▮▮ 3 | About 10M+ combined downloads a month, **or** a spot in OpenRouter's weekly top 10 by tokens |
+| ▮▮ 2 | Anything between |
+| ▮ 1 | Under about 100K combined, and not in OpenRouter's top 10 |
+
+Judgment can override a borderline case; note why in the commit.
 
 ## Rules of thumb
 
