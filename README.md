@@ -50,7 +50,7 @@ count). Hover it for where the number comes from.
 | **Alpha Site (rifts)** | Off the numbered floors, like Stargate's off-world bases. A model built to run at 2 or 3 bits (trained that way, not squeezed down after training) is a hologram of its original, placed by its own memory footprint. Its gate lights one chevron per bit and links back to the original floor. Shown by default; **Hide 2-bit sites** in *Reading the shaft* hides them (remembered per browser) |
 | **Gem** | Decoration. It's a mine shaft, so gems get roughly pricier the deeper you go (quartz to red diamond, then antimatter). They say nothing about the model |
 
-Reference stops are shown for 32GB and 64GB MacBook Pros (💻) and 128 / 256 / 512GB Mac Studios (🤍 🩶 🖤), plus 128GB Strix Halo (❤️) and DGX Spark (💚) mini PCs, which take turns with the 128GB Studio in the fit pills. In VRAM mode those stops swap out for one per GPU preset, plus a stop for every multi-card count the selector allows (2× RX 9070 XT; 2× and 4× RTX 3090 and 5090), and one 8× RTX 5090 🔥 stop that's deliberately left out of the picker. A
+Reference stops are shown for a 24GB MacBook Air (🪶), 32GB and 64GB MacBook Pros (💻), and 128 / 256 / 512GB Mac Studios (🤍 🩶 🖤), plus 128GB Strix Halo (❤️) and DGX Spark (💚) mini PCs, which take turns with the 128GB Studio in the fit pills. In VRAM mode those stops swap out for one per GPU preset, plus a stop for every multi-card count the selector allows (2× RX 9070 XT; 2× and 4× RTX 3090 and 5090), and one 8× RTX 5090 🔥 stop that's deliberately left out of the picker. A
 **solid** box is the last floor that fits; a **dashed** box is the recommended stop if you want to keep
 other apps open.
 
