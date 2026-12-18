@@ -647,6 +647,11 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "cluster": [2, 4]
   }
  ],
+ "macMinis": [
+  {"name": "24GB Mac mini", "chip": "M6", "ram": 24, "usable": 16, "price": 1100},
+  {"name": "32GB Mac mini", "chip": "M6", "ram": 32, "usable": 21, "price": 1300},
+  {"name": "64GB Mac mini", "chip": "M5 Pro", "ram": 64, "usable": 52, "price": 2900}
+ ],
  "minis": [
   {"name": "128GB Strix Halo mini PC", "short": "Strix Halo", "icon": "❤️", "vendor": "amd", "ram": 128, "usable": 96, "price": 3600,
    "note": "About 96GB usable by the GPU, the most Windows allows; Linux can go a little higher."},
@@ -1205,6 +1210,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   }))).sort((a, b) => a.usable - b.usable);
   // Cheapest way to hold a floor's Q4 weights, within one kind of memory (default limits, no tuning).
   const UNI = [...D.devices.map(d => ({label:d.name, usable:d.usable, price:d.price, gb:d.ram})),
+    ...D.macMinis.map(m => ({label:m.name, usable:m.usable, price:m.price, gb:m.ram, desk:true})),
     ...D.minis.map(m => ({label:m.short, usable:m.usable, price:m.price, gb:m.ram})),
     ...D.devices.flatMap(d => (d.cluster || []).map(n => ({label:`${n}× ${d.name}`, usable:d.usable * n, price:d.price * n, gb:d.ram * n, theory:true})))];
   function cheapest(k, v){
@@ -1214,7 +1220,10 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const best = (k === "unified" ? UNI : RIGS).filter(o => o.usable >= v && o.price).sort((a, b) => total(a) - total(b))[0];
     // Default limits pick the setup; if a single Mac could stretch to this floor with a raised limit, say so.
     const stretch = k === "unified" && best && D.devices.find(d => d.usable < v && v <= d.raised && d.price < best.price);
-    const notes = [best?.theory && "theoretical: a Thunderbolt 5 cluster", stretch && `or a single ${stretch.name} with a raised limit`].filter(Boolean);
+    // A desktop win still names the laptop that reaches the same floor, since that's the comparison most readers want.
+    const laptop = best?.desk && D.devices.filter(d => d.laptop && d.usable >= v).sort((a, b) => a.price - b.price)[0];
+    const notes = [best?.theory && "theoretical: a Thunderbolt 5 cluster", stretch && `or a single ${stretch.name} with a raised limit`,
+      laptop && `as a laptop: ${laptop.name}, $${laptop.price.toLocaleString("en-US")}`].filter(Boolean);
     const inner = !best ? (k === "unified" ? "No single machine, or even four" : "Needs a data center")
       : `<b>${esc(best.label)}</b>${/\d+GB/.test(best.label) ? "" : `&nbsp;<small>${best.gb}GB</small>`}${best.hot ? "&nbsp;🔥" : ""} · <span class="usd">$${best.price.toLocaleString("en-US")}</span>${k === "vram" ? ` <small>+ ~$${host(best).price.toLocaleString("en-US")} for the ${host(best).what}</small>` : ""}${notes.length ? ` <small>(${notes.join("; ")})</small>` : ""}`;
     return `<div class="cheap" data-kind="${k}">Cheapest option: ${inner}</div>`;
