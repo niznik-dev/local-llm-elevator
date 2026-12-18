@@ -39,14 +39,15 @@ count). Hover it for where the number comes from.
 | Field | Meaning |
 |---|---|
 | **Q4 / Q8 memory** | Approximate weight footprint at 4-bit and 8-bit quantization |
-| **Models** | Notable open-weight releases from the past year at that size, linked to Hugging Face |
+| **Models** | Notable open-weight releases at that size (see "Adding and retiring models"), linked to Hugging Face |
 | **Fit pills** | The smallest reference machine that holds the Q4 / Q8 weights. Unified mode names Macs and mini PCs; VRAM mode names card setups with their total VRAM. Setups with equal room take turns. Past a single Mac, clustered 512GB Studios (Thunderbolt 5 RDMA, macOS 26.2+) appear as dashed *theoretical* pills |
 | **Cheapest option** | The least expensive setup that holds the Q4 weights at default limits, within the current memory mode (a card isn't compared to a whole computer). GPU setups rank by cards plus host machine and show both, e.g. `$2,400 + ~$2,000 for the PC`; Mac clusters are marked theoretical. Mac minis compete here too (they get no stops or pills); when one wins, the line also names the tracked MacBook that reaches the same floor, and its price |
 | **🏢 Data center** | How many 80GB H100s or ~180GB B200s hold the 8-bit (FP8) weights, at 90% usable per card (minimums, not deployment-shaped counts) |
 | **Comparable Claude model** | The Claude tier you'd reach for on the same kind of task (not a claim of equal performance) |
-| **Comparable ChatGPT model** | The same idea for OpenAI's API tiers (GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra) |
+| **Comparable ChatGPT model** | The same idea for OpenAI's API tiers (GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra) |
 | **💾 Lookup memory** | Some models (Qwen4, DeepSeek V4.1 Flash) pair a backbone with a large lookup table such as DeepSeek's Engram. Each token reads only a few of its rows, so it needn't sit in GPU memory: spare RAM or even the SSD will do. Floors place these models by **backbone only**, the minimum that must fit in GPU-like memory, and a 💾 note gives the table's size, which is mostly a disk-space cost |
 | **Popularity** | A rough three-step signal from OpenRouter token usage and Hugging Face downloads (thresholds below). A model released in the past 30 days shows a glinting **NEW** gem instead, until it has a month of usage to judge |
+| **📖 Open data** | The weights, training data, and training recipe are all public, so the model could in principle be rebuilt from scratch (`"openData": true`). Derivatives of an open model, like a compressed version, don't get it |
 | **Alpha Site (rifts)** | Off the numbered floors, like Stargate's off-world bases. A model built to run at 2 or 3 bits (trained that way, not squeezed down after training) is a hologram of its original, placed by its own memory footprint. Its gate lights one chevron per bit and links back to the original floor. Shown by default; **Hide 2-bit sites** in *Reading the shaft* hides them (remembered per browser) |
 | **Gem** | Decoration. It's a mine shaft, so gems get roughly pricier the deeper you go (quartz to red diamond, then antimatter). They say nothing about the model |
 
@@ -66,6 +67,12 @@ Rough and open to change (last audited December 18, 2026). "Combined" means the 
 | ▮ 1 | Under about 100K combined, and not in OpenRouter's top 10 |
 
 Judgment can override a borderline case; note why in the commit.
+
+### Adding and retiring models
+
+- **Add:** released in the past 6 months and Popularity 2 or higher (or too new to judge, in which case it glints NEW).
+- **Retire:** a model older than 6 months goes only when its floor has newer alternatives, so no floor empties out.
+  A model can also go earlier when something better replaces it or it underperforms in our own testing.
 
 ## Rules of thumb
 
@@ -103,9 +110,10 @@ All model and device data lives in a JSON block inside `index.html`:
 | `"hosts"` | Rough cost of the machine around 1, 2, 4, or 8 GPUs (PC, workstation, server) |
 | `"datacenter"` | Cards for the 🏢 line, with a `url` for each name's link |
 | `"labs"` | Each lab's country as a two-letter code (`"Mistral": "FR"`), shown as a flag emoji with the country name as a tooltip. Use `"EU"` only for a multi-country EU project, not an EU-based company |
+| `"licenses"` | Each license once: optional `url`, a one-line `note` of its restrictions (shown as the chip's tooltip), and a `level`: `"caution"` (yellow 💰: conditions for large companies or model-access sellers, or terms you can't read) or `"danger"` (red ⛔: restricts ordinary use, e.g. non-commercial). An optional `icon` overrides the default 💰 or ⛔. Each model names its license with `"license"` |
 | `"rifts"` | Lower-bit editions of a model on a deeper floor (e.g. NVIDIA's 2-bit Bolt): `from` (the original model's `name`), `bits`, `mem` / `memLabel`, `use`, `slide`, `hf`. Each one appears as a hologram card at the depth its memory reaches, named Alpha Site, Beta Site, … in data order (append new ones; don't reorder) |
 
-To add a model, append it to the matching level's `models` array with a `"released"` date (`YYYY-MM-DD`, the Hugging Face repo's creation date works); the NEW glint and its expiry follow from it. For a model with a lookup table, place it
+To add a model, append it to the matching level's `models` array with a `"released"` date (`YYYY-MM-DD`, the Hugging Face repo's creation date works); the card shows its release month (full date on hover), and the NEW glint and its expiry follow from it. For a model with a lookup table, place it
 by its backbone and add `"lookup": {"kind": "Engram", "params": "~20B", "q4": 11}` (table size in parameters
 and approximate GB at Q4); to change the memory budget
 assumptions, edit `appsReserveGB` and `contextReserveGB`. Prices are US prices as of November 2026

@@ -149,6 +149,12 @@ h1{font-family:var(--sign); font-weight:800; font-size:clamp(2.6rem,7vw,4.8rem);
 .legend{display:flex; flex-wrap:wrap; gap:.45rem 1.4rem; font-size:.88rem; color:var(--ink-soft); align-items:center}
 .legend i{display:inline-block; width:22px; height:10px; border-radius:3px; vertical-align:middle; margin-right:.35rem}
 .legend .dev i{width:12px}
+.legend .dev{flex-basis:100%} .legend .dev-line{display:block} .legend .dev-line + .dev-line{margin-top:.25rem}
+.legend .break{flex-basis:100%; height:0}
+.legend .group{flex-basis:100%; margin-top:.6rem; padding-top:.75rem; border-top:1px solid var(--line); font:600 .68rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+.legend .group.first{margin-top:0; padding-top:0; border-top:0}
+.legend .jump{font:500 .78rem var(--mono); color:var(--ink); text-decoration:underline dotted; text-underline-offset:3px}
+.notes .box:target{outline:2px solid var(--amber); outline-offset:3px}
 
 /* ---------- shaft ---------- */
 /* Full-bleed earth behind the shaft; --ground and the band edges are set in px from the layout in JS. body clips the 100vw overhang. */
@@ -322,6 +328,13 @@ body{overflow-x:clip}
 .model .name{font-weight:600}
 .model .lab{color:var(--ink-soft); font-size:.84rem}
 .model .flag{cursor:help}
+.license{display:inline-block; margin-left:.3rem; padding:0 .35rem; border:1px solid var(--line); border-radius:3px; font:500 .66rem var(--mono); color:var(--ink-soft); vertical-align:1px; cursor:help}
+.open-data{cursor:help}
+.model .meta{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin:.15rem 0 .1rem}
+.model .meta .license{margin-left:0}
+.model .meta .released{font:500 .66rem var(--mono); color:var(--ink-soft); cursor:help}
+.license a{color:inherit; text-decoration:none} .license.caution{border-color:#D4A017; background:color-mix(in srgb, #F2C230 22%, var(--paper)); color:var(--ink)}
+.license.danger{border-color:#C0392B; background:color-mix(in srgb, #E5533D 20%, var(--paper)); color:var(--ink)}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
@@ -361,7 +374,7 @@ body{overflow-x:clip}
 .fits .rotor.words>span{font-size:inherit; padding:0; border:0; justify-self:start; display:inline-flex; align-items:center; white-space:nowrap}
 @keyframes rotor{0%,30%{opacity:1} 34%,96%{opacity:0} 100%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.fits .rotor{display:inline-flex; width:auto; gap:.2rem; align-items:center} .fits .rotor>*{animation:none; opacity:1}}
-.aside{flex-basis:100%; font-size:.8rem; font-style:italic}
+.aside{flex-basis:100%; font-size:.8rem; font-style:italic; line-height:1.55}
 .aside b{font-style:normal; font-weight:600; color:var(--ink)}
 .dc{font-size:.74rem; color:var(--ink-soft)}
 .dc b{font-family:var(--mono); color:var(--ink)}
@@ -425,8 +438,7 @@ body{overflow-x:clip}
 .notes .box p{margin:0; font-size:.92rem; color:var(--ink-soft)}
 .notes .box p + p{margin-top:.5rem}
 /* Second row sits in the middle two of four columns */
-.notes .row2-a{grid-column:2}
-.notes .row2-b{grid-column:3}
+.notes .wide{grid-column:span 2}
 .notes .box[hidden]{display:none}
 .notes a{color:var(--ink)}
 .notes b{color:var(--ink); font-weight:600}
@@ -434,7 +446,7 @@ code{font-family:var(--mono); font-size:.85em; background:var(--no-soft); paddin
 footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:center}
 
 @media (max-width:900px){
-  .notes{grid-template-columns:repeat(2,1fr)} .notes .row2-a,.notes .row2-b{grid-column:auto}
+  .notes{grid-template-columns:repeat(2,1fr)} .notes .wide{grid-column:span 2}
   .level,.rift{grid-template-columns:90px 1fr; grid-template-areas:"size models" "mem mem" "claude claude"}
   .size{grid-area:size} .models{grid-area:models} .mem{grid-area:mem} .claude{grid-area:claude; border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:.5rem}
   .hero{grid-template-columns:1fr} .dial{justify-self:start}
@@ -530,18 +542,28 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   <div class="box">
     <h2>Reading the shaft</h2>
     <div class="legend">
+      <span class="group first">On each card</span>
       <span><i style="background:var(--q4)"></i>4-bit (Q4) memory</span>
       <span><i style="background:var(--q8)"></i>8-bit (Q8) memory</span>
+      <a class="jump" href="#q4-or-q8">Which one? ↓</a>
+      <span class="break" aria-hidden="true"></span>
       <span><span class="sig"><b class="on"></b><b class="on"></b><b class="on"></b></span> Popularity</span>
+      <a class="jump" href="#about-popularity">How we judge it ↓</a>
+      <span class="break" aria-hidden="true"></span>
+      <span>✨ <b>NEW</b> released in the past 30 days</span>
       <span><a class="hf" tabindex="-1" aria-hidden="true">HF</a> Opens on Hugging Face</span>
+      <span>💰 License with conditions</span>
+      <span>⛔ Non-commercial</span>
+      <span>📖 Open data</span>
+      <span>💾 Lookup table</span>
+      <span class="group">Stops</span>
       <span>Solid box: last stop. Dashed box: recommended stop for multitasking.</span>
       <span class="dev" id="devLegend"></span>
       <span class="aside" data-kind="unified"><b>Why hearts?</b> Unicode has no Mac Studio emoji, so the Studios get hearts shaded like their stops: 🤍 🩶 🖤. At 128GB they take turns with ❤️ Strix Halo and 💚 DGX Spark. Every machine here is loved equally; some just hold more.</span>
-      <span class="aside" data-kind="unified"><b>Why laptops, then Studios?</b> Up through 64GB, a laptop is the popular choice, so the shallow stops are 16-inch 💻 MacBook Pros: the biggest fans and battery of any MacBook, which matters when a model keeps the GPU busy for minutes. (No Airs here: with no fan, they slow down under a long run.) Past that, most people who want more memory buy a desk machine, so the deep end switches to Mac Studios.</span>
+      <span class="aside" data-kind="unified"><b>Why laptops?</b> Up to 64GB, a laptop is a popular choice. We use 16-inch 💻 MacBook Pros because they have the biggest fans and battery of any MacBook, and a model can keep the GPU busy for minutes. Airs have no fan and slow down on long runs. Past 64GB, most people buy a desktop, so the deeper stops are Mac Studios.</span>
       <span class="aside" data-kind="vram"><b>Why a 3090 from 2020?</b> It’s still the home-LLM workhorse: 24GB per card, plentiful on the used market, and far cheaper than the hard-to-find RTX 5090. Stack two or four and you reach floors no single gaming card can.</span>
+      <span class="group">Alpha sites</span>
       <span class="aside" id="riftAside"><b>What’s the α?</b> Squeezing an ordinary model down to 2 bits usually breaks it, so the floors stop at 4-bit. A few models are <b>trained</b> to run at 2 or 3 bits, though, and hold up far better. They sit off the numbered floors at Stargate-style sites (Alpha, Beta, …), placed by their own memory needs and linked to the original. The 2-bit Nemotron 3.5 Bolt is the first, and it’s worth a try on a 24GB card. <button type="button" class="gate-link rift-toggle" id="riftToggle" aria-pressed="false">Hide 2-bit sites</button></span>
-      <span class="aside"><b>Why gems?</b> It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.</span>
-      <span class="aside"><b>That’s… a Chaos Emerald!</b> Sorry, we’re not playing Sonic right now. It’s a plain emerald on B10, and collecting all seven won’t make your GPU go Super.</span>
     </div>
   </div>
 </section>
@@ -550,12 +572,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 
 <section class="notes" aria-label="How to read this">
   <div class="box"><h2>Rule of thumb</h2><p>4-bit takes about 0.6GB per billion parameters; 8-bit about 1.1GB. Those figures cover weights only, so leave room for context and the OS.</p></div>
+  <div class="box" id="q4-or-q8"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while Muse Glimmer 30B at 4-bit matched only 95.1%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (Glimmer: 32 → 17).</p></div>
   <div class="box"><h2>Mixture-of-experts</h2><p>An MoE model needs memory for all its parameters but runs at the speed of the few active per token. That’s why most big models today are MoE.</p></div>
   <div class="box"><h2>Data center GPUs</h2><p>The 🏢 line counts 80GB <a href="https://en.wikipedia.org/wiki/Hopper_(microarchitecture)" target="_blank" rel="noopener">H100s</a> (<a href="https://en.wikipedia.org/wiki/Ampere_(microarchitecture)" target="_blank" rel="noopener">A100s</a> are the same size) and ~180GB <a href="https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)" target="_blank" rel="noopener">B200s</a> needed to hold 8-bit (FP8) weights, using 90% of each card. Real deployments round up to 2, 4, or 8 GPUs per server and want spare memory for long contexts and many users.</p></div>
   <div class="box"><h2>Comparable Claude and ChatGPT models</h2><p>Names the Claude and ChatGPT API models you’d reach for to do the same kind of task. It isn’t a claim of equal performance; open models still trail on harder versions of these tasks.</p></div>
-  <div class="box row2-a" id="capUnified"><h2>Shared-memory caps</h2><p><b>Mac:</b> the GPU gets roughly two-thirds to three-quarters by default. Raise it with <code>sudo sysctl iogpu.wired_limit_mb=…</code>.</p><p><b>Strix Halo:</b> set the GPU’s share in the BIOS or AMD’s Variable Graphics Memory (up to 96GB of 128GB on Windows; Linux can go a little higher via the amdgpu GTT limit).</p><p><b>DGX Spark:</b> no fixed split; the GPU can use whatever the OS isn’t.</p></div>
-  <div class="box row2-a" id="capVram" hidden><h2>The VRAM wall</h2><p>There’s no cap to raise: VRAM is whatever is soldered onto the card. The driver and your display take roughly 0.5–1.5GB, which is why we count 90%. Plugging your monitor into integrated graphics frees a little more. Past that, you need a second card or offloading to system RAM, which is much slower.</p></div>
-  <div class="box row2-b"><h2>About popularity</h2><p>A rough three-step signal based on OpenRouter token usage and Hugging Face downloads. Big models are judged mostly by API traffic; small ones mostly by downloads.</p></div>
+  <div class="box" id="capUnified"><h2>Shared-memory caps</h2><p><b>Mac:</b> the GPU gets roughly two-thirds to three-quarters by default. Raise it with <code>sudo sysctl iogpu.wired_limit_mb=…</code>.</p><p><b>Strix Halo:</b> set the GPU’s share in the BIOS or AMD’s Variable Graphics Memory (up to 96GB of 128GB on Windows; Linux can go a little higher via the amdgpu GTT limit).</p><p><b>DGX Spark:</b> no fixed split; the GPU can use whatever the OS isn’t.</p></div>
+  <div class="box" id="capVram" hidden><h2>The VRAM wall</h2><p>There’s no cap to raise: VRAM is whatever is soldered onto the card. The driver and your display take roughly 0.5–1.5GB, which is why we count 90%. Plugging your monitor into integrated graphics frees a little more. Past that, you need a second card or offloading to system RAM, which is much slower.</p></div>
+  <div class="box wide" id="about-popularity"><h2>About popularity</h2><p>Three steps, last audited December 18, 2026, from Hugging Face’s 30-day downloads (the official repo plus its quantized copies) and OpenRouter’s weekly token ranking.</p><p><span class="sig"><b class="on"></b><b class="on"></b><b class="on"></b></span> about 10M+ downloads a month, or a top-10 spot on OpenRouter (Qwen4 35B-A3B: 97M; DeepSeek V4.1 Flash: OpenRouter #1)<br><span class="sig"><b class="on"></b><b class="on"></b><b></b></span> in between (Nemotron 3.5 Bolt: 0.34M)<br><span class="sig"><b class="on"></b><b></b><b></b></span> under 100K (Apertus 1.5 70B: 5K)<br>✨ Models in their first month glint instead, until there’s usage to judge.</p></div>
 </section>
 
 <footer>Memory figures are approximate and vary by quant format and runtime. Check each model card before you download 400GB of weights.<br>RobCo-ish, N7, END OF LINE, and the Alpha Site’s chevrons are affectionate nods to Fallout, Mass Effect, Tron, and Stargate; no affiliation.</footer>
@@ -690,7 +713,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "quant": "IQ2",
    "mem": 21,
    "memLabel": "~21–22GB",
-   "use": "The B07 Bolt, trained to run at 2 bits (IQ2) instead of squeezed down to them after training. Everyday local agents with vision, on one 24GB card.",
+   "use": "The B07 Bolt, trained at 2 bits instead of squeezed down afterward. Local agents with vision on one 24GB card.",
+   "license": "OpenMDW",
    "slide": "Slid in from a parallel universe where this model was always 2-bit. Same Bolt, different physics.",
    "pop": 2,
    "released": "2026-10-07",
@@ -698,8 +722,22 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "claudeNote": "if the 2 bits hold up"
   }
  ],
+ "licenses": {
+  "Apache 2.0": {"url": "https://www.apache.org/licenses/LICENSE-2.0", "note": "Permissive: use, modify, and sell freely."},
+  "MIT": {"url": "https://opensource.org/license/mit", "note": "Permissive: use, modify, and sell freely."},
+  "OpenMDW": {"url": "https://openmdw.ai/license/1-1/", "note": "Permissive (OpenMDW 1.1): use, modify, and sell freely."},
+  "Mistral 5": {"note": "Modified MIT: a commercial license is needed above $1B revenue or to sell model access; internal testing is exempt.", "level": "caution"},
+  "Mistral": {"note": "Modified MIT: a commercial license is needed to sell model access.", "level": "caution"},
+  "GLM": {"note": "Modified MIT: model-access businesses over $10B revenue need Z.ai's security review.", "level": "caution"},
+  "Kimi": {"note": "Modified MIT: model-access businesses over $20M revenue need an agreement; attribution at 100M+ monthly users.", "level": "caution"},
+  "MiniMax": {"note": "Non-commercial by default. Commercial use needs attribution, plus written approval above $20M a year.", "level": "danger"},
+  "Qwen Community": {"note": "Model-access and AI-assistant businesses need a separate license; attribution at 100M+ monthly users or $20M monthly revenue.", "level": "caution"},
+  "Tencent Hy": {"note": "Apache 2.0 plus terms: model-access businesses need a separate license above $50M revenue or at 100M+ monthly users.", "level": "caution"},
+  "Muse": {"note": "Meta's custom Muse license; its terms sit behind a Hugging Face sign-in.", "level": "caution"}
+ },
  "labs": {
   "Alibaba": "CN",
+  "DeepReinforce": "US",
   "DeepSeek": "CN",
   "ETH Zurich & EPFL": "CH",
   "Google": "US",
@@ -708,6 +746,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "Mistral": "FR",
   "Moonshot AI": "CN",
   "NVIDIA": "US",
+  "Tencent": "CN",
   "Thinking Machines": "US",
   "Xiaomi": "CN",
   "Z.ai": "CN"
@@ -727,6 +766,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Qwen3.5-4B",
      "lab": "Alibaba",
      "use": "Autocomplete, classification, quick summaries, and cheap subtasks inside an agent pipeline.",
+     "license": "Apache 2.0",
      "pop": 3,
      "released": "2026-02-27",
      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
@@ -749,6 +789,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Qwen3.5-9B",
      "lab": "Alibaba",
      "use": "Everyday chat, data extraction, and simple RAG.",
+     "license": "Apache 2.0",
      "pop": 3,
      "released": "2026-02-27",
      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
@@ -756,10 +797,20 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "Nemotron 3.5 Bolt E4B",
      "lab": "NVIDIA",
-     "use": "Quick utility work: commit messages, summaries, and inline edits. Gemma 4 E4B, post-trained by NVIDIA.",
+     "use": "Quick utility work: commit messages, summaries, and inline edits.",
+     "license": "OpenMDW",
      "pop": 2,
      "released": "2026-10-05",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    {
+     "name": "Ornith 1.5 9B",
+     "lab": "DeepReinforce",
+     "use": "Agentic coding and terminal work from a self-improving training loop; builds on Qwen3.5.",
+     "license": "MIT",
+     "pop": 2,
+     "released": "2026-08-18",
+     "hf": "https://huggingface.co/ornith-ai/Ornith-1.5-9B"
     }
    ],
    "gem": {
@@ -778,6 +829,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Gemma 4 12B",
      "lab": "Google",
      "use": "Lightweight multimodal work, including audio.",
+     "license": "Apache 2.0",
      "pop": 2,
      "released": "2026-05-23",
      "hf": "https://huggingface.co/google/gemma-4-12B-it"
@@ -801,6 +853,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Gemma 4 26B-A4B",
      "lab": "Google",
      "use": "Fast reasoning on modest hardware.",
+     "license": "Apache 2.0",
      "pop": 3,
      "released": "2026-03-11",
      "hf": "https://huggingface.co/google/gemma-4-26B-A4B-it"
@@ -808,7 +861,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "Inkling 2 Mini",
      "lab": "Thinking Machines",
-     "use": "Multimodal agents and coding. Ships as a ~20GB NVFP4 + MXFP8 checkpoint, so its 4-bit build is the original. Apache 2.0.",
+     "use": "Multimodal agents and coding; its native 4-bit release is the original.",
+     "license": "Apache 2.0",
      "pop": 3,
      "released": "2026-11-17",
      "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
@@ -832,6 +886,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Qwen3.8-27B",
      "lab": "Alibaba",
      "use": "The best all-rounder, with vision.",
+     "license": "Apache 2.0",
      "pop": 3,
      "released": "2026-08-05",
      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
@@ -839,27 +894,21 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "Qwen4 35B-A3B",
      "lab": "Alibaba",
-     "use": "Fast agentic and tool-use loops with a 1M-token context; reads text, images, and video. Apache 2.0.",
+     "use": "Fast agentic and tool-use loops with a 1M-token context; reads text, images, and video.",
+     "license": "Apache 2.0",
      "pop": 3,
      "released": "2026-12-03",
      "hf": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
      "lookup": {"kind": "Engram", "params": "~20B", "q4": 11}
     },
     {
-     "name": "Gemma 4 31B",
-     "lab": "Google",
-     "use": "Writing, general Q&A, and multimodal tasks.",
+     "name": "Ornith 1.5 35B-A3B",
+     "lab": "DeepReinforce",
+     "use": "Fast agentic coding from a self-improving training loop; builds on Qwen3.5.",
+     "license": "MIT",
      "pop": 2,
-     "released": "2026-03-11",
-     "hf": "https://huggingface.co/google/gemma-4-31B-it"
-    },
-    {
-     "name": "Muse Glimmer 30B",
-     "lab": "Meta",
-     "use": "Always-on local agents, coding, and document analysis; reads text and images.",
-     "pop": 2,
-     "released": "2026-08-09",
-     "hf": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+     "released": "2026-08-18",
+     "hf": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B"
     }
    ],
    "gem": {
@@ -873,12 +922,14 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q4": 42,
    "q8": 75,
    "claude": "Sonnet 5.5",
-   "chatgpt": "GPT-6.1 Sol",
+   "chatgpt": "GPT-6.2 Sol",
    "models": [
     {
      "name": "Apertus 1.5 70B",
      "lab": "ETH Zurich & EPFL",
      "use": "Research where provenance matters: open data and training code. The last dense 70B standing.",
+     "license": "Apache 2.0",
+     "openData": true,
      "pop": 1,
      "released": "2026-07-24",
      "hf": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B"
@@ -895,12 +946,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q4": 44,
    "q8": 85,
    "claude": "Sonnet 5.5",
-   "chatgpt": "GPT-6.1 Sol",
+   "chatgpt": "GPT-6.2 Sol",
    "models": [
     {
      "name": "Nemotron 3.5 Bolt",
      "lab": "NVIDIA",
      "use": "Everyday local agents with vision.",
+     "license": "OpenMDW",
      "pop": 2,
      "released": "2026-10-09",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
@@ -912,27 +964,40 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    }
   },
   {
-   "size": "~95–120B",
+   "size": "~95–125B",
    "kind": "MoE",
-   "q4": 73,
-   "q8": 135,
-   "q4Label": "~57–73GB",
-   "q8Label": "~100–135GB",
+   "q4": 75,
+   "q8": 138,
+   "q4Label": "~57–75GB",
+   "q8Label": "~100–138GB",
    "claude": "Sonnet 5.5",
-   "chatgpt": "GPT-6.1 Sol",
+   "chatgpt": "GPT-6.2 Sol",
    "models": [
     {
      "name": "NemoChonk Nano (Mistral 5 Nano)",
      "lab": "Mistral",
-     "use": "Reasoning, coding, and vision with a 1M-token context, on one GPU. Preview; above $1B revenue the license covers only testing and evaluation.",
+     "use": "Reasoning, coding, and vision with a 1M-token context, on one GPU. Preview.",
+     "license": "Mistral 5",
      "pop": 2,
      "released": "2026-12-16",
      "hf": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
     },
     {
+     "name": "Qwen3.8-Flash-Next",
+     "lab": "Alibaba",
+     "use": "Agentic coding and long documents; reads text and images, with up to 1M tokens of context.",
+     "license": "Qwen Community",
+     "pop": 3,
+     "released": "2026-08-24",
+     "hf": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+     "lookup": {"kind": "n-gram", "params": "51B", "q4": 31}
+    },
+    {
      "name": "Nemotron 3.5 Super VL",
      "lab": "NVIDIA",
      "use": "Vision-language agents: documents, charts, and video, with a 1M-token context.",
+     "license": "OpenMDW",
+     "openData": true,
      "pop": 2,
      "released": "2026-10-12",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
@@ -944,6 +1009,30 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    }
   },
   {
+   "size": "~155B",
+   "kind": "MoE",
+   "q4": 93,
+   "q8": 171,
+   "claude": "Sonnet 5.5",
+   "chatgpt": "GPT-6.2 Sol",
+   "models": [
+    {
+     "name": "Hy4-flash",
+     "lab": "Tencent",
+     "use": "Agents and coding with a 1M-token context; reads text and images.",
+     "license": "Tencent Hy",
+     "pop": 3,
+     "released": "2026-11-17",
+     "hf": "https://huggingface.co/tencent/Hy4-flash",
+     "lookup": {"kind": "Engram", "params": "63.5B", "q4": 38}
+    }
+   ],
+   "gem": {
+    "name": "Imperial topaz",
+    "color": "#E0A33B"
+   }
+  },
+  {
    "size": "~280–320B",
    "kind": "MoE",
    "q4": 185,
@@ -951,12 +1040,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q4Label": "~160–185GB",
    "q8Label": "~310–350GB",
    "claude": "Sonnet 5.5",
-   "chatgpt": "GPT-6.1 Sol",
+   "chatgpt": "GPT-6.2 Sol",
    "models": [
     {
      "name": "GLM-5.3 Flash",
      "lab": "Z.ai",
-     "use": "Agents and long documents; reads text, images, and video. MIT license.",
+     "use": "Agents and long documents; reads text, images, and video.",
+     "license": "MIT",
      "pop": 3,
      "released": "2026-08-25",
      "hf": "https://huggingface.co/zai-org/GLM-5.3-Flash"
@@ -964,7 +1054,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "MiMo-V2.6-Flash",
      "lab": "Xiaomi",
-     "use": "Cheap, high-volume agent loops and coding. MIT license.",
+     "use": "Cheap, high-volume agent loops and coding.",
+     "license": "MIT",
      "pop": 1,
      "released": "2026-09-21",
      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
@@ -983,12 +1074,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q4Label": "~245–315GB",
    "q8Label": "~470–605GB",
    "claude": "Sonnet 5.5 to Opus 5.5",
-   "chatgpt": "GPT-6.1 Sol to GPT-6 Astra",
+   "chatgpt": "GPT-6.2 Sol to GPT-6.3 Astra",
    "models": [
     {
      "name": "MiniMax M3.1 Flash",
      "lab": "MiniMax",
      "use": "Coding, agents, and computer use; reads text, images, and video.",
+     "license": "MiniMax",
      "pop": 2,
      "released": "2026-10-17",
      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
@@ -997,6 +1089,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "name": "Nemotron 3 Ultra",
      "lab": "NVIDIA",
      "use": "General reasoning and agents; free tier on OpenRouter.",
+     "license": "OpenMDW",
+     "openData": true,
      "pop": 2,
      "released": "2026-06-03",
      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
@@ -1004,7 +1098,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "DeepSeek V4.1 Flash",
      "lab": "DeepSeek",
-     "use": "Agentic coding at volume; reads text and images. MIT license.",
+     "use": "Agentic coding at volume; reads text and images.",
+     "license": "MIT",
      "pop": 3,
      "released": "2026-10-17",
      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -1013,7 +1108,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "NemoChonk Flash (Mistral 5 Flash)",
      "lab": "Mistral",
-     "use": "Agentic coding and multi-step tasks; reads text and images, 1M-token context. Preview; above $1B revenue the license covers only testing and evaluation.",
+     "use": "Agentic coding and multi-step tasks with a 1M-token context; reads text and images. Preview.",
+     "license": "Mistral 5",
      "pop": 2,
      "released": "2026-12-16",
      "hf": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
@@ -1021,6 +1117,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    ],
    "gem": {
     "name": "Emerald",
+    "eggTitle": "That’s… a Chaos Emerald!",
+    "egg": "Sorry, we’re not playing Sonic right now. It’s a plain emerald, and collecting all seven won’t make your GPU go Super.",
     "color": "#1E9E5A"
    }
   },
@@ -1032,12 +1130,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q4Label": "~430–465GB",
    "q8Label": "~830–900GB",
    "claude": "Opus 5.5",
-   "chatgpt": "GPT-6 Astra",
+   "chatgpt": "GPT-6.3 Astra",
    "models": [
     {
      "name": "GLM-5.3",
      "lab": "Z.ai",
      "use": "Near-frontier terminal coding and cybersecurity tasks.",
+     "license": "GLM",
      "pop": 2,
      "released": "2026-08-25",
      "hf": "https://huggingface.co/zai-org/GLM-5.3"
@@ -1045,8 +1144,10 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     {
      "name": "Muse Spark Open",
      "lab": "Meta",
-     "use": "Long-horizon coding and agents with a 1M-token context; reads text, images, video, and audio. Tuned for M5 Ultra Mac Studios.",
+     "use": "Long-horizon coding and agents with a 1M-token context; reads text, images, video, and audio.",
+     "license": "Muse",
      "pop": 2,
+     "released": "2026-09-15",
      "hf": "https://huggingface.co/collections/meta-models/muse-spark-open"
     }
    ],
@@ -1062,12 +1163,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q8": 1100,
    "q8Label": "~1.1TB",
    "claude": "Opus 5.5",
-   "chatgpt": "GPT-6 Astra",
+   "chatgpt": "GPT-6.3 Astra",
    "models": [
     {
      "name": "Mistral Large 4",
      "lab": "Mistral",
      "use": "Mistral’s flagship: coding and agents with a 1M-token context; reads text and images.",
+     "license": "Mistral",
      "pop": 2,
      "released": "2026-09-30",
      "hf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
@@ -1087,12 +1189,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "q4Label": "~1.56TB",
    "q8Label": "~3TB",
    "claude": "Opus 5.5 to Fable 5.2",
-   "chatgpt": "GPT-6 Astra",
+   "chatgpt": "GPT-6.3 Astra",
    "models": [
     {
      "name": "Kimi K3.1 Pro",
      "lab": "Moonshot AI",
-     "use": "Frontier-class agentic coding and multimodal reasoning with a 1M-token context. Datacenter hardware only; modified-MIT license with extra terms for large commercial services.",
+     "use": "Frontier-class agentic coding and multimodal reasoning with a 1M-token context. Datacenter hardware only.",
+     "license": "Kimi",
      "pop": 3,
      "released": "2026-11-02",
      "hf": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
@@ -1110,7 +1213,6 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "claudeNote": "Mythos tier",
    "chatgpt": "GPT-6 Cyber",
    "chatgptNote": "Restricted access",
-   "chatgptTip": "We’re not entirely sure this is an official name: so far only one report uses it.",
    "models": [
     {
      "name": "No open-weight equivalent yet",
@@ -1145,13 +1247,32 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const flag = cc ? `<span class="flag" role="img" aria-label="${esc(REGION.of(cc))}" title="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
     return ` <span class="lab">${flag}${esc(lab)}</span>`;
   };
+  const licTag = name => {
+    const l = name && D.licenses[name];
+    if (!l) return "";
+    const tip = esc(`${name} license. ${l.note}`);
+    const label = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
+    const icon = l.icon ? l.icon + " " : {caution: "💰 ", danger: "⛔ "}[l.level] || "";
+    return ` <span class="license${l.level ? " " + l.level : ""}" title="${tip}">${icon}${label}</span>`;
+  };
+  const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
+  const openTag = m => m.openData ? ` <span class="open-data" role="img" aria-label="${OPEN_DATA}" title="${OPEN_DATA}">📖</span>` : "";
+  const monthTag = m => {
+    const t = m.released && Date.parse(m.released);
+    if (!t) return "";
+    const d = new Date(t);
+    return ` <span class="released" title="Released ${esc(d.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}))}">${d.toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})}</span>`;
+  };
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
   $("updated").textContent = "Last updated " + D.updated;
   $("levelCount").textContent = lvl(D.levels.length - 1);
   const LEGEND = {
-    unified: "🍎 Reference Macs: " + D.devices.map(d => `<i class="dot" style="background:var(--${d.color})"></i>${esc(d.short)}`).join(" &nbsp; ")
-      + " &nbsp;·&nbsp; Mini PCs: " + D.minis.map(m => `<i class="dot ${m.vendor}"></i>${esc(m.short)} ${m.icon}`).join(" &nbsp; "),
+    unified: [
+      ["🍎 MacBook Pros:", D.devices.filter(d => d.laptop)],
+      ["🍎 Mac Studios:", D.devices.filter(d => !d.laptop)]
+    ].map(([label, ds]) => `<span class="dev-line">${label} ` + ds.map(d => `<i class="dot" style="background:var(--${d.color})"></i>${esc(d.short)}`).join(" &nbsp; ") + "</span>").join("")
+      + `<span class="dev-line">Mini PCs: ` + D.minis.map(m => `<i class="dot ${m.vendor}"></i>${esc(m.short)} ${m.icon}`).join(" &nbsp; ") + "</span>",
     vram: "🎮 Reference GPUs: " + D.gpus.map(g => `<i class="dot ${g.vendor}"></i>${esc(g.short)}`).join(" &nbsp; ")
   };
 
@@ -1245,11 +1366,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     + D.gpus.map(g => `<span class="tick" data-kind="vram" style="left:${pct(g.vram)}%;background:var(--${g.vendor})"></span>`).join("");
   const bar = (q, v, label) => `<div class="bar ${q}"><span class="q">${q.toUpperCase()}</span><span class="track"><span class="fill" style="width:${pct(v)}%"></span>${ticks}</span><span class="val">${label || fmt(v)}</span></div>`;
   const gemSvg = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,3 18,3 22,9 12,21 2,9" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="1" stroke-linejoin="round"/><path d="M2 9h20M6 3l3 6 3-6 3 6 3-6M9 9l3 12 3-12" fill="none" stroke="rgba(0,0,0,.22)" stroke-width=".8"/><path d="M7.5 4.5l1.6 3" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+  const GEM_WHY = "It’s a mine shaft, so digging deeper ought to turn up something shinier. They run roughly from cheapest to priciest, quartz to red diamond, with one exhibit at the bottom that no mine has produced. They’re decoration only: a gem says nothing about a model, and real gem prices swing too much with quality for the order to be more than loose.";
   const gem = g => {
     if (!g) return "";
     const body = `${gemSvg(g.color)}<span>${esc(g.name)}${g.note ? `<em>${esc(g.note)}</em>` : ""}</span>`;
-    if (!g.egg) return `<div class="gem">${body}</div>`;
-    return `<div class="gem egg" tabindex="0" aria-describedby="egg-tip">${body}<span class="egg-tip" id="egg-tip" role="tooltip"><b>Containment status: stable</b>${esc(g.egg)}</span></div>`;
+    const id = "gem-tip-" + g.name.toLowerCase().replace(/[^a-z]+/g, "-");
+    const title = g.eggTitle || (g.egg ? "Containment status: stable" : "Why gems?");
+    return `<div class="gem egg" tabindex="0" aria-describedby="${id}">${body}<span class="egg-tip" id="${id}" role="tooltip"><b>${esc(title)}</b>${esc(g.egg || GEM_WHY)}</span></div>`;
   };
   const signal = n => n ? `<span class="sig" role="img" aria-label="Popularity ${n} of 3">${[1,2,3].map(k => `<b class="${k<=n?"on":""}"></b>`).join("")}</span>` : "";
   // A model's first month has no usage history yet, so it glints instead of showing a popularity guess.
@@ -1277,7 +1400,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}${labTag(r.lab)}<p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${licTag(r.license)}${openTag(r)}${monthTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1300,7 +1423,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     try { localStorage.setItem(RIFT_KEY, hideRifts ? "1" : "0"); } catch {}
   });
 
-  let html = `<div class="strata" aria-hidden="true"><i class="aquifer"></i><i class="layers"></i><i class="cracks"></i><i class="magma"></i></div><div class="hq" aria-hidden="true"><i class="hq-mast"></i><span class="hq-sign">RobCo-ish</span><span class="hq-room hq-lobby"><i class="hq-desk">LLM</i><i class="hq-plant">🪴</i></span><span class="hq-room hq-office"><i class="o-stand"></i><i class="o-cello">🎻</i><i class="o-desk"></i><i class="o-mug">☕</i><i class="o-screen">END OF<br>LINE</i><i class="o-cat">🐈</i><i class="o-chair">🪑</i><i class="o-poster">N7</i></span><i class="hq-tube"><b></b><i></i></i><i class="hq-note">BRB<br>→ B14</i><i class="hq-tube-label">(Fancy Pneumatic<br>Transport)</i></div><div class="surface"><span>Ground level:<br>the lobby</span></div>`;
+  let html = `<div class="strata" aria-hidden="true"><i class="aquifer"></i><i class="layers"></i><i class="cracks"></i><i class="magma"></i></div><div class="hq" aria-hidden="true"><i class="hq-mast"></i><span class="hq-sign">RobCo-ish</span><span class="hq-room hq-lobby"><i class="hq-desk">LLM</i><i class="hq-plant">🪴</i></span><span class="hq-room hq-office"><i class="o-stand"></i><i class="o-cello">🎻</i><i class="o-desk"></i><i class="o-mug">☕</i><i class="o-screen">END OF<br>LINE</i><i class="o-cat">🐈</i><i class="o-chair">🪑</i><i class="o-poster">N7</i></span><i class="hq-tube"><b></b><i></i></i><i class="hq-note">BRB<br>→ B15</i><i class="hq-tube-label">(Fancy Pneumatic<br>Transport)</i></div><div class="surface"><span>Ground level:<br>the lobby</span></div>`;
   D.levels.forEach((l, i) => {
     const models = l.models.map(m => {
       const u = hfUrl(m.hf);
@@ -1308,7 +1431,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab ? labTag(m.lab) : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
