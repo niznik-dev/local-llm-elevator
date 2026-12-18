@@ -149,6 +149,9 @@ h1{font-family:var(--sign); font-weight:800; font-size:clamp(2.6rem,7vw,4.8rem);
 .legend{display:flex; flex-wrap:wrap; gap:.45rem 1.4rem; font-size:.88rem; color:var(--ink-soft); align-items:center}
 .legend i{display:inline-block; width:22px; height:10px; border-radius:3px; vertical-align:middle; margin-right:.35rem}
 .legend .dev i{width:12px}
+.legend .break{flex-basis:100%; height:0}
+.legend .jump{font:500 .78rem var(--mono); color:var(--ink); text-decoration:underline dotted; text-underline-offset:3px}
+.notes .box:target{outline:2px solid var(--amber); outline-offset:3px}
 
 /* ---------- shaft ---------- */
 /* Full-bleed earth behind the shaft; --ground and the band edges are set in px from the layout in JS. body clips the 100vw overhang. */
@@ -538,8 +541,12 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     <div class="legend">
       <span><i style="background:var(--q4)"></i>4-bit (Q4) memory</span>
       <span><i style="background:var(--q8)"></i>8-bit (Q8) memory</span>
+      <a class="jump" href="#q4-or-q8">Which one? ↓</a>
+      <span class="break" aria-hidden="true"></span>
       <span><span class="sig"><b class="on"></b><b class="on"></b><b class="on"></b></span> Popularity</span>
+      <a class="jump" href="#about-popularity">How we judge it ↓</a>
       <span><a class="hf" tabindex="-1" aria-hidden="true">HF</a> Opens on Hugging Face</span>
+      <span class="break" aria-hidden="true"></span>
       <span>✨ <b>NEW</b> released in the past 30 days</span>
       <span>💰 License with conditions</span>
       <span>⛔ Non-commercial</span>
@@ -559,13 +566,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 
 <section class="notes" aria-label="How to read this">
   <div class="box"><h2>Rule of thumb</h2><p>4-bit takes about 0.6GB per billion parameters; 8-bit about 1.1GB. Those figures cover weights only, so leave room for context and the OS.</p></div>
-  <div class="box"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while Muse Glimmer 30B at 4-bit matched only 95.1%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (Glimmer: 32 → 17).</p></div>
+  <div class="box" id="q4-or-q8"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while Muse Glimmer 30B at 4-bit matched only 95.1%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (Glimmer: 32 → 17).</p></div>
   <div class="box"><h2>Mixture-of-experts</h2><p>An MoE model needs memory for all its parameters but runs at the speed of the few active per token. That’s why most big models today are MoE.</p></div>
   <div class="box"><h2>Data center GPUs</h2><p>The 🏢 line counts 80GB <a href="https://en.wikipedia.org/wiki/Hopper_(microarchitecture)" target="_blank" rel="noopener">H100s</a> (<a href="https://en.wikipedia.org/wiki/Ampere_(microarchitecture)" target="_blank" rel="noopener">A100s</a> are the same size) and ~180GB <a href="https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)" target="_blank" rel="noopener">B200s</a> needed to hold 8-bit (FP8) weights, using 90% of each card. Real deployments round up to 2, 4, or 8 GPUs per server and want spare memory for long contexts and many users.</p></div>
   <div class="box"><h2>Comparable Claude and ChatGPT models</h2><p>Names the Claude and ChatGPT API models you’d reach for to do the same kind of task. It isn’t a claim of equal performance; open models still trail on harder versions of these tasks.</p></div>
   <div class="box" id="capUnified"><h2>Shared-memory caps</h2><p><b>Mac:</b> the GPU gets roughly two-thirds to three-quarters by default. Raise it with <code>sudo sysctl iogpu.wired_limit_mb=…</code>.</p><p><b>Strix Halo:</b> set the GPU’s share in the BIOS or AMD’s Variable Graphics Memory (up to 96GB of 128GB on Windows; Linux can go a little higher via the amdgpu GTT limit).</p><p><b>DGX Spark:</b> no fixed split; the GPU can use whatever the OS isn’t.</p></div>
   <div class="box" id="capVram" hidden><h2>The VRAM wall</h2><p>There’s no cap to raise: VRAM is whatever is soldered onto the card. The driver and your display take roughly 0.5–1.5GB, which is why we count 90%. Plugging your monitor into integrated graphics frees a little more. Past that, you need a second card or offloading to system RAM, which is much slower.</p></div>
-  <div class="box wide"><h2>About popularity</h2><p>Three steps, last audited December 18, 2026, from Hugging Face’s 30-day downloads (the official repo plus its quantized copies) and OpenRouter’s weekly token ranking.</p><p><span class="sig"><b class="on"></b><b class="on"></b><b class="on"></b></span> about 10M+ downloads a month, or a top-10 spot on OpenRouter (Qwen4 35B-A3B: 97M; DeepSeek V4.1 Flash: OpenRouter #1)<br><span class="sig"><b class="on"></b><b class="on"></b><b></b></span> in between (Nemotron 3.5 Bolt: 0.34M)<br><span class="sig"><b class="on"></b><b></b><b></b></span> under 100K (Apertus 1.5 70B: 5K)<br>✨ Models in their first month glint instead, until there’s usage to judge.</p></div>
+  <div class="box wide" id="about-popularity"><h2>About popularity</h2><p>Three steps, last audited December 18, 2026, from Hugging Face’s 30-day downloads (the official repo plus its quantized copies) and OpenRouter’s weekly token ranking.</p><p><span class="sig"><b class="on"></b><b class="on"></b><b class="on"></b></span> about 10M+ downloads a month, or a top-10 spot on OpenRouter (Qwen4 35B-A3B: 97M; DeepSeek V4.1 Flash: OpenRouter #1)<br><span class="sig"><b class="on"></b><b class="on"></b><b></b></span> in between (Nemotron 3.5 Bolt: 0.34M)<br><span class="sig"><b class="on"></b><b></b><b></b></span> under 100K (Apertus 1.5 70B: 5K)<br>✨ Models in their first month glint instead, until there’s usage to judge.</p></div>
 </section>
 
 <footer>Memory figures are approximate and vary by quant format and runtime. Check each model card before you download 400GB of weights.<br>RobCo-ish, N7, END OF LINE, and the Alpha Site’s chevrons are affectionate nods to Fallout, Mass Effect, Tron, and Stargate; no affiliation.</footer>
