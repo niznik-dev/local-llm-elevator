@@ -337,6 +337,12 @@ body{overflow-x:clip}
 .license.danger{border-color:#C0392B; background:color-mix(in srgb, #E5533D 20%, var(--paper)); color:var(--ink)}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
+.chip-tip{position:relative}
+.chip-tip::after{content:attr(data-tip); letter-spacing:normal; text-align:left; white-space:normal; position:absolute; z-index:5; left:0; bottom:calc(100% + 6px); width:max-content; max-width:min(18rem, 70vw); background:var(--panel); color:#E6E9EC;
+  font:400 .76rem/1.4 var(--sans); padding:.4rem .6rem; border-radius:6px; border:1px solid var(--line); opacity:0; visibility:hidden; transition:opacity .2s ease, visibility .2s}
+.chip-tip.caution::after{border-color:#D4A017} .chip-tip.danger::after{border-color:#C0392B}
+.chip-tip:is(:hover,:focus,:focus-within)::after{opacity:1; visibility:visible}
+@media (prefers-reduced-motion: reduce){.chip-tip::after{transition:none}}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
   color:var(--ink); background:var(--hazard); text-decoration:none; vertical-align:2px}
 .hf:hover{background:var(--ink); color:var(--hazard)}
@@ -605,7 +611,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 <!-- Data lives here so it can be lifted into a JSON file for pull requests. -->
 <script id="model-data" type="application/json">
 {
- "updated": "December 18, 2026",
+ "updated": "December 30, 2026",
  "devices": [
   {
    "name": "24GB MacBook Pro 16″",
@@ -750,6 +756,9 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "Thinking Machines": "US",
   "Xiaomi": "CN",
   "Z.ai": "CN"
+ },
+ "labNotes": {
+  "Meta": {"label": "Not recommended", "note": "Meta's chief AI officer recently made abhorrent ableist comments and I cannot in good conscience recommend their models at this time."}
  },
  "appsReserveGB": 16,
  "contextReserveGB": 4,
@@ -1247,6 +1256,11 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const flag = cc ? `<span class="flag" role="img" aria-label="${esc(REGION.of(cc))}" title="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
     return ` <span class="lab">${flag}${esc(lab)}</span>`;
   };
+  const labNote = lab => {
+    const n = D.labNotes[lab];
+    if (!n) return "";
+    return ` <span class="license caution chip-tip" tabindex="0" role="note" aria-label="${esc(n.label + ": " + n.note)}" data-tip="${esc(n.note)}">🚩 ${esc(n.label)}</span>`;
+  };
   const licTag = name => {
     const l = name && D.licenses[name];
     if (!l) return "";
@@ -1400,7 +1414,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${licTag(r.license)}${openTag(r)}${monthTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${labNote(r.lab)}${licTag(r.license)}${openTag(r)}${monthTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1431,7 +1445,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
       const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) + labNote(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
