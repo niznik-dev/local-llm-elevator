@@ -337,6 +337,12 @@ body{overflow-x:clip}
 .license.danger{border-color:#C0392B; background:color-mix(in srgb, #E5533D 20%, var(--paper)); color:var(--ink)}
 .model p{margin:.1rem 0 0; font-size:.92rem; color:var(--ink-soft); max-width:58ch}
 .model p.lookup{font-size:.8rem; cursor:help}
+.chip-tip{position:relative}
+.chip-tip::after{content:attr(data-tip); letter-spacing:normal; text-align:left; white-space:normal; position:absolute; z-index:5; left:0; bottom:calc(100% + 6px); width:max-content; max-width:min(18rem, 70vw); background:var(--panel); color:#E6E9EC;
+  font:400 .76rem/1.4 var(--sans); padding:.4rem .6rem; border-radius:6px; border:1px solid var(--line); opacity:0; visibility:hidden; transition:opacity .2s ease, visibility .2s}
+.chip-tip.caution::after{border-color:#D4A017} .chip-tip.danger::after{border-color:#C0392B}
+.chip-tip:is(:hover,:focus,:focus-within)::after{opacity:1; visibility:visible}
+@media (prefers-reduced-motion: reduce){.chip-tip::after{transition:none}}
 .hf{display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:4px; font:600 .7rem/1.6 var(--mono);
   color:var(--ink); background:var(--hazard); text-decoration:none; vertical-align:2px}
 .hf:hover{background:var(--ink); color:var(--hazard)}
@@ -531,7 +537,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
           <div class="ram">
             <input id="ram" type="number" autocomplete="off" inputmode="numeric" min="4" max="1024" step="4" placeholder="e.g. 48">
             <span class="unit">GB</span>
-            <button type="button" class="go" id="go" disabled aria-label="Take me there" title="Take me there!"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="go chip-tip" id="go" disabled aria-label="Take me there" data-tip="Take me there!"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="clear" id="clear" disabled>Clear</button>
           </div>
         </div>
@@ -572,7 +578,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 
 <section class="notes" aria-label="How to read this">
   <div class="box"><h2>Rule of thumb</h2><p>4-bit takes about 0.6GB per billion parameters; 8-bit about 1.1GB. Those figures cover weights only, so leave room for context and the OS.</p></div>
-  <div class="box" id="q4-or-q8"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while Muse Glimmer 30B at 4-bit matched only 95.1%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (Glimmer: 32 → 17).</p></div>
+  <div class="box" id="q4-or-q8"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while LLM-jp-4.2 8B at 4-bit matched only 93.0%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (LLM-jp-4.2 8B: 87 → 59).</p></div>
   <div class="box"><h2>Mixture-of-experts</h2><p>An MoE model needs memory for all its parameters but runs at the speed of the few active per token. That’s why most big models today are MoE.</p></div>
   <div class="box"><h2>Data center GPUs</h2><p>The 🏢 line counts 80GB <a href="https://en.wikipedia.org/wiki/Hopper_(microarchitecture)" target="_blank" rel="noopener">H100s</a> (<a href="https://en.wikipedia.org/wiki/Ampere_(microarchitecture)" target="_blank" rel="noopener">A100s</a> are the same size) and ~180GB <a href="https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)" target="_blank" rel="noopener">B200s</a> needed to hold 8-bit (FP8) weights, using 90% of each card. Real deployments round up to 2, 4, or 8 GPUs per server and want spare memory for long contexts and many users.</p></div>
   <div class="box"><h2>Comparable Claude and ChatGPT models</h2><p>Names the Claude and ChatGPT API models you’d reach for to do the same kind of task. It isn’t a claim of equal performance; open models still trail on harder versions of these tasks.</p></div>
@@ -605,7 +611,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 <!-- Data lives here so it can be lifted into a JSON file for pull requests. -->
 <script id="model-data" type="application/json">
 {
- "updated": "December 18, 2026",
+ "updated": "December 30, 2026",
  "devices": [
   {
    "name": "24GB MacBook Pro 16″",
@@ -728,15 +734,18 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "OpenMDW": {"url": "https://openmdw.ai/license/1-1/", "note": "Permissive (OpenMDW 1.1): use, modify, and sell freely."},
   "Mistral 5": {"note": "Modified MIT: a commercial license is needed above $1B revenue or to sell model access; internal testing is exempt.", "level": "caution"},
   "Mistral": {"note": "Modified MIT: a commercial license is needed to sell model access.", "level": "caution"},
-  "GLM": {"note": "Modified MIT: model-access businesses over $10B revenue need Z.ai's security review.", "level": "caution"},
+  "GLM": {"note": "Modified MIT: model-access businesses over $1B revenue need Z.ai's security review.", "level": "caution"},
   "Kimi": {"note": "Modified MIT: model-access businesses over $20M revenue need an agreement; attribution at 100M+ monthly users.", "level": "caution"},
   "MiniMax": {"note": "Non-commercial by default. Commercial use needs attribution, plus written approval above $20M a year.", "level": "danger"},
   "Qwen Community": {"note": "Model-access and AI-assistant businesses need a separate license; attribution at 100M+ monthly users or $20M monthly revenue.", "level": "caution"},
   "Tencent Hy": {"note": "Apache 2.0 plus terms: model-access businesses need a separate license above $50M revenue or at 100M+ monthly users.", "level": "caution"},
+  "Amazon Ergo": {"url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md", "note": "Model-access businesses over $20M revenue need a separate agreement with Amazon; an acceptable-use policy applies.", "level": "caution"},
   "Muse": {"note": "Meta's custom Muse license; its terms sit behind a Hugging Face sign-in.", "level": "caution"}
  },
  "labs": {
   "Alibaba": "CN",
+  "Amazon": "US",
+  "Baidu": "CN",
   "DeepReinforce": "US",
   "DeepSeek": "CN",
   "ETH Zurich & EPFL": "CH",
@@ -745,11 +754,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "MiniMax": "CN",
   "Mistral": "FR",
   "Moonshot AI": "CN",
+  "NII": "JP",
   "NVIDIA": "US",
   "Tencent": "CN",
   "Thinking Machines": "US",
   "Xiaomi": "CN",
   "Z.ai": "CN"
+ },
+ "labNotes": {
+  "Meta": {"label": "Not recommended", "note": "Meta's chief AI officer recently made abhorrent ableist comments and I cannot in good conscience recommend their models at this time."}
  },
  "appsReserveGB": 16,
  "contextReserveGB": 4,
@@ -811,6 +824,14 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "pop": 2,
      "released": "2026-08-18",
      "hf": "https://huggingface.co/ornith-ai/Ornith-1.5-9B"
+    },
+    {
+     "name": "LLM-jp-4.2 8B",
+     "lab": "NII",
+     "use": "Japanese and English chat and reasoning, trained from scratch by Japan's National Institute of Informatics on a mostly public corpus.",
+     "license": "Apache 2.0",
+     "released": "2026-12-22",
+     "hf": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
     }
    ],
    "gem": {
@@ -909,6 +930,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "pop": 2,
      "released": "2026-08-18",
      "hf": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B"
+    },
+    {
+     "name": "Muse Glimmer 1.5 30B",
+     "lab": "Meta",
+     "use": "Coding and agents with a 1M-token context; reads text, images, and video.",
+     "license": "Apache 2.0",
+     "pop": 3,
+     "released": "2026-12-18",
+     "hf": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
     }
    ],
    "gem": {
@@ -1017,13 +1047,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "chatgpt": "GPT-6.2 Sol",
    "models": [
     {
-     "name": "Hy4-flash",
+     "name": "Hy4.1-flash",
      "lab": "Tencent",
      "use": "Agents and coding with a 1M-token context; reads text and images.",
      "license": "Tencent Hy",
      "pop": 3,
-     "released": "2026-11-17",
-     "hf": "https://huggingface.co/tencent/Hy4-flash",
+     "released": "2026-12-22",
+     "hf": "https://huggingface.co/tencent/Hy4.1-flash",
      "lookup": {"kind": "Engram", "params": "63.5B", "q4": 38}
     }
    ],
@@ -1052,13 +1082,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "hf": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     },
     {
-     "name": "MiMo-V2.6-Flash",
-     "lab": "Xiaomi",
-     "use": "Cheap, high-volume agent loops and coding.",
-     "license": "MIT",
-     "pop": 1,
-     "released": "2026-09-21",
-     "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+     "name": "ERNIE 5.5 Flash Preview",
+     "lab": "Baidu",
+     "use": "Coding, 3D modeling, and knowledge work with a 1M-token context; text only. Preview.",
+     "license": "Apache 2.0",
+     "pop": 2,
+     "released": "2026-11-23",
+     "hf": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
     }
    ],
    "gem": {
@@ -1101,8 +1131,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "use": "Agentic coding at volume; reads text and images.",
      "license": "MIT",
      "pop": 3,
-     "released": "2026-10-17",
-     "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "released": "2026-12-12",
+     "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
      "lookup": {"kind": "Engram", "params": "196B", "q4": 110}
     },
     {
@@ -1133,13 +1163,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "chatgpt": "GPT-6.3 Astra",
    "models": [
     {
-     "name": "GLM-5.3",
+     "name": "GLM-5.4",
      "lab": "Z.ai",
-     "use": "Near-frontier terminal coding and cybersecurity tasks.",
+     "use": "Z.ai’s flagship for coding and agents, and its first Loop Transformer model.",
      "license": "GLM",
      "pop": 2,
-     "released": "2026-08-25",
-     "hf": "https://huggingface.co/zai-org/GLM-5.3"
+     "released": "2026-12-01",
+     "hf": "https://huggingface.co/zai-org/GLM-5.4"
     },
     {
      "name": "Muse Spark Open",
@@ -1173,6 +1203,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "pop": 2,
      "released": "2026-09-30",
      "hf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    },
+    {
+     "name": "Ergo",
+     "lab": "Amazon",
+     "use": "Amazon’s software-engineering and agent model, with a 1M-token context.",
+     "license": "Amazon Ergo",
+     "pop": 2,
+     "released": "2026-11-23",
+     "hf": "https://huggingface.co/Amazon-FMR/Ergo"
     }
    ],
    "gem": {
@@ -1244,8 +1283,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   const REGION = new Intl.DisplayNames(["en"], {type: "region"});
   const labTag = lab => {
     const cc = D.labs[lab];
-    const flag = cc ? `<span class="flag" role="img" aria-label="${esc(REGION.of(cc))}" title="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
+    const flag = cc ? `<span class="flag chip-tip" tabindex="0" role="img" aria-label="${esc(REGION.of(cc))}" data-tip="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
     return ` <span class="lab">${flag}${esc(lab)}</span>`;
+  };
+  const labNote = lab => {
+    const n = D.labNotes[lab];
+    if (!n) return "";
+    return ` <span class="license caution chip-tip" tabindex="0" role="note" aria-label="${esc(n.label + ": " + n.note)}" data-tip="${esc(n.note)}">🚩 ${esc(n.label)}</span>`;
   };
   const licTag = name => {
     const l = name && D.licenses[name];
@@ -1253,15 +1297,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const tip = esc(`${name} license. ${l.note}`);
     const label = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
     const icon = l.icon ? l.icon + " " : {caution: "💰 ", danger: "⛔ "}[l.level] || "";
-    return ` <span class="license${l.level ? " " + l.level : ""}" title="${tip}">${icon}${label}</span>`;
+    return ` <span class="license chip-tip${l.level ? " " + l.level : ""}"${l.url ? "" : ' tabindex="0"'} role="note" aria-label="${tip}" data-tip="${tip}">${icon}${label}</span>`;
   };
   const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
-  const openTag = m => m.openData ? ` <span class="open-data" role="img" aria-label="${OPEN_DATA}" title="${OPEN_DATA}">📖</span>` : "";
+  const openTag = m => m.openData ? ` <span class="open-data chip-tip" tabindex="0" role="img" aria-label="${OPEN_DATA}" data-tip="${OPEN_DATA}">📖</span>` : "";
   const monthTag = m => {
     const t = m.released && Date.parse(m.released);
     if (!t) return "";
     const d = new Date(t);
-    return ` <span class="released" title="Released ${esc(d.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}))}">${d.toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})}</span>`;
+    return ` <span class="released chip-tip" tabindex="0" data-tip="Released ${esc(d.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}))}">${d.toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})}</span>`;
   };
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
@@ -1381,7 +1425,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const t = m.released && Date.parse(m.released);
     if (!t || Date.now() - t >= NEW_DAYS * 864e5) return signal(m.pop);
     const day = new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
-    return `<span class="new" role="img" aria-label="New: released ${day}" title="New: released ${day}. Popularity is tracked after its first month.">${gemSvg("#BFEFF7")}NEW</span>`;
+    return `<span class="chip-tip" tabindex="0" data-tip="New: released ${day}. Popularity is tracked after its first month."><span class="new" role="img" aria-label="New: released ${day}">${gemSvg("#BFEFF7")}NEW</span></span>`;
   };
 
   // Stargate-style ring: nine chevrons, one lit per bit.
@@ -1400,7 +1444,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     return `<article class="rift" id="${r.id}" aria-label="${esc(r.plate)}: ${esc(r.name)}, ${r.bits}-bit edition">
       <span class="plate" aria-hidden="true">${r.glyph}</span>
       <div class="size">${esc(r.size)}<small>${esc(r.plate)}<br>${r.bits}-bit${r.kind ? " " + esc(r.kind) : ""}</small>${gateSvg(r.bits)}<span class="gate-cap">Chevron ${r.bits} locked</span></div>
-      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${licTag(r.license)}${openTag(r)}${monthTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
+      <div class="models"><div class="model"><span class="name">${esc(r.name)}</span>${popOrNew(r)}${link}<div class="meta">${labTag(r.lab)}${labNote(r.lab)}${licTag(r.license)}${openTag(r)}${monthTag(r)}</div><p>${esc(r.use)}</p>${r.slide ? `<p class="slide">${esc(r.slide)}</p>` : ""}${back}</div></div>
       <div class="mem" aria-label="Memory needs">${bar("q" + r.bits, r.mem, r.memLabel)}${fits("unified", smallest(r.mem))}${fits("vram", smallestRig(r.mem))}</div>
       ${cheapest("unified", r.mem) + cheapest("vram", r.mem)}
       <div class="claude"><small>Comparable Claude</small>${esc(r.claude || s.claude || "")}${r.claudeNote ? `<small>${esc(r.claudeNote)}</small>` : ""}<small class="next">Comparable ChatGPT</small>${esc(r.chatgpt || s.chatgpt || "")}</div>
@@ -1430,8 +1474,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const link = u ? `<a class="hf" href="${u}" target="_blank" rel="noopener" aria-label="Open ${esc(m.name)} on Hugging Face">HF</a>` : "";
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
-      const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
-      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
+      const lookup = lk ? `<p class="lookup chip-tip" tabindex="0" data-tip="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
+      return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) + labNote(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
     if (l.restricted){
