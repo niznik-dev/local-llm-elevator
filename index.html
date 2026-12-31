@@ -734,15 +734,17 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "OpenMDW": {"url": "https://openmdw.ai/license/1-1/", "note": "Permissive (OpenMDW 1.1): use, modify, and sell freely."},
   "Mistral 5": {"note": "Modified MIT: a commercial license is needed above $1B revenue or to sell model access; internal testing is exempt.", "level": "caution"},
   "Mistral": {"note": "Modified MIT: a commercial license is needed to sell model access.", "level": "caution"},
-  "GLM": {"note": "Modified MIT: model-access businesses over $10B revenue need Z.ai's security review.", "level": "caution"},
+  "GLM": {"note": "Modified MIT: model-access businesses over $1B revenue need Z.ai's security review.", "level": "caution"},
   "Kimi": {"note": "Modified MIT: model-access businesses over $20M revenue need an agreement; attribution at 100M+ monthly users.", "level": "caution"},
   "MiniMax": {"note": "Non-commercial by default. Commercial use needs attribution, plus written approval above $20M a year.", "level": "danger"},
   "Qwen Community": {"note": "Model-access and AI-assistant businesses need a separate license; attribution at 100M+ monthly users or $20M monthly revenue.", "level": "caution"},
   "Tencent Hy": {"note": "Apache 2.0 plus terms: model-access businesses need a separate license above $50M revenue or at 100M+ monthly users.", "level": "caution"},
+  "Amazon Ergo": {"url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md", "note": "Model-access businesses over $20M revenue need a separate agreement with Amazon; an acceptable-use policy applies.", "level": "caution"},
   "Muse": {"note": "Meta's custom Muse license; its terms sit behind a Hugging Face sign-in.", "level": "caution"}
  },
  "labs": {
   "Alibaba": "CN",
+  "Amazon": "US",
   "DeepReinforce": "US",
   "DeepSeek": "CN",
   "ETH Zurich & EPFL": "CH",
@@ -1035,13 +1037,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "chatgpt": "GPT-6.2 Sol",
    "models": [
     {
-     "name": "Hy4-flash",
+     "name": "Hy4.1-flash",
      "lab": "Tencent",
      "use": "Agents and coding with a 1M-token context; reads text and images.",
      "license": "Tencent Hy",
      "pop": 3,
-     "released": "2026-11-17",
-     "hf": "https://huggingface.co/tencent/Hy4-flash",
+     "released": "2026-12-22",
+     "hf": "https://huggingface.co/tencent/Hy4.1-flash",
      "lookup": {"kind": "Engram", "params": "63.5B", "q4": 38}
     }
    ],
@@ -1119,8 +1121,8 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "use": "Agentic coding at volume; reads text and images.",
      "license": "MIT",
      "pop": 3,
-     "released": "2026-10-17",
-     "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "released": "2026-12-12",
+     "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
      "lookup": {"kind": "Engram", "params": "196B", "q4": 110}
     },
     {
@@ -1151,13 +1153,13 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
    "chatgpt": "GPT-6.3 Astra",
    "models": [
     {
-     "name": "GLM-5.3",
+     "name": "GLM-5.4",
      "lab": "Z.ai",
-     "use": "Near-frontier terminal coding and cybersecurity tasks.",
+     "use": "Z.ai’s flagship for coding and agents, and its first Loop Transformer model.",
      "license": "GLM",
      "pop": 2,
-     "released": "2026-08-25",
-     "hf": "https://huggingface.co/zai-org/GLM-5.3"
+     "released": "2026-12-01",
+     "hf": "https://huggingface.co/zai-org/GLM-5.4"
     },
     {
      "name": "Muse Spark Open",
@@ -1191,6 +1193,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "pop": 2,
      "released": "2026-09-30",
      "hf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    },
+    {
+     "name": "Ergo",
+     "lab": "Amazon",
+     "use": "Amazon’s software-engineering and agent model, with a 1M-token context.",
+     "license": "Amazon Ergo",
+     "pop": 2,
+     "released": "2026-11-23",
+     "hf": "https://huggingface.co/Amazon-FMR/Ergo"
     }
    ],
    "gem": {
