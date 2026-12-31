@@ -537,7 +537,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
           <div class="ram">
             <input id="ram" type="number" autocomplete="off" inputmode="numeric" min="4" max="1024" step="4" placeholder="e.g. 48">
             <span class="unit">GB</span>
-            <button type="button" class="go" id="go" disabled aria-label="Take me there" title="Take me there!"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="go chip-tip" id="go" disabled aria-label="Take me there" data-tip="Take me there!"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="clear" id="clear" disabled>Clear</button>
           </div>
         </div>
@@ -1273,7 +1273,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   const REGION = new Intl.DisplayNames(["en"], {type: "region"});
   const labTag = lab => {
     const cc = D.labs[lab];
-    const flag = cc ? `<span class="flag" role="img" aria-label="${esc(REGION.of(cc))}" title="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
+    const flag = cc ? `<span class="flag chip-tip" tabindex="0" role="img" aria-label="${esc(REGION.of(cc))}" data-tip="${esc(REGION.of(cc))}">${String.fromCodePoint(...[...cc].map(c => 0x1F1A5 + c.charCodeAt(0)))}</span> ` : "";
     return ` <span class="lab">${flag}${esc(lab)}</span>`;
   };
   const labNote = lab => {
@@ -1287,15 +1287,15 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const tip = esc(`${name} license. ${l.note}`);
     const label = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
     const icon = l.icon ? l.icon + " " : {caution: "💰 ", danger: "⛔ "}[l.level] || "";
-    return ` <span class="license${l.level ? " " + l.level : ""}" title="${tip}">${icon}${label}</span>`;
+    return ` <span class="license chip-tip${l.level ? " " + l.level : ""}"${l.url ? "" : ' tabindex="0"'} role="note" aria-label="${tip}" data-tip="${tip}">${icon}${label}</span>`;
   };
   const OPEN_DATA = "Open data: the weights, training data, and training recipe are all public, so it could in principle be rebuilt from scratch.";
-  const openTag = m => m.openData ? ` <span class="open-data" role="img" aria-label="${OPEN_DATA}" title="${OPEN_DATA}">📖</span>` : "";
+  const openTag = m => m.openData ? ` <span class="open-data chip-tip" tabindex="0" role="img" aria-label="${OPEN_DATA}" data-tip="${OPEN_DATA}">📖</span>` : "";
   const monthTag = m => {
     const t = m.released && Date.parse(m.released);
     if (!t) return "";
     const d = new Date(t);
-    return ` <span class="released" title="Released ${esc(d.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}))}">${d.toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})}</span>`;
+    return ` <span class="released chip-tip" tabindex="0" data-tip="Released ${esc(d.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}))}">${d.toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"})}</span>`;
   };
   const hfUrl = v => !v ? null : v.startsWith("http") ? v : "https://huggingface.co/models?search=" + encodeURIComponent(v);
 
@@ -1415,7 +1415,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
     const t = m.released && Date.parse(m.released);
     if (!t || Date.now() - t >= NEW_DAYS * 864e5) return signal(m.pop);
     const day = new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
-    return `<span class="new" role="img" aria-label="New: released ${day}" title="New: released ${day}. Popularity is tracked after its first month.">${gemSvg("#BFEFF7")}NEW</span>`;
+    return `<span class="chip-tip" tabindex="0" data-tip="New: released ${day}. Popularity is tracked after its first month."><span class="new" role="img" aria-label="New: released ${day}">${gemSvg("#BFEFF7")}NEW</span></span>`;
   };
 
   // Stargate-style ring: nine chevrons, one lit per bit.
@@ -1464,7 +1464,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
       const link = u ? `<a class="hf" href="${u}" target="_blank" rel="noopener" aria-label="Open ${esc(m.name)} on Hugging Face">HF</a>` : "";
       const gates = RIFTS.filter(r => r.from === m.name).map(r => `<a class="gate-link" href="#${r.id}">${gateSvg(r.bits)}${r.bits}-bit edition at the ${esc(r.plate)}</a>`).join(" ");
       const lk = m.lookup;
-      const lookup = lk ? `<p class="lookup" title="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
+      const lookup = lk ? `<p class="lookup chip-tip" tabindex="0" data-tip="Each token reads only a few rows of this table, so it works from an SSD. Long prompts read more rows, so very long contexts may slow down from disk.">💾 Plus ${esc(lk.params)} of ${esc(lk.kind)} lookup memory (~${lk.q4}GB at Q4). It doesn’t need GPU memory: spare RAM or the SSD will do, so this floor counts the backbone only.</p>` : "";
       return `<div class="model"><span class="name">${esc(m.name)}</span>${popOrNew(m)}${link}${m.lab || m.license || m.released ? `<div class="meta">${m.lab ? labTag(m.lab) + labNote(m.lab) : ""}${licTag(m.license)}${openTag(m)}${monthTag(m)}</div>` : ""}<p>${esc(m.use)}</p>${lookup}${gates}</div>`;
     }).join("");
     let mem;
