@@ -578,7 +578,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
 
 <section class="notes" aria-label="How to read this">
   <div class="box"><h2>Rule of thumb</h2><p>4-bit takes about 0.6GB per billion parameters; 8-bit about 1.1GB. Those figures cover weights only, so leave room for context and the OS.</p></div>
-  <div class="box" id="q4-or-q8"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while Muse Glimmer 30B at 4-bit matched only 95.1%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (Glimmer: 32 → 17).</p></div>
+  <div class="box" id="q4-or-q8"><h2>Q4 or Q8?</h2><p>Q8 is nearly lossless; Q4 takes half the memory and is usually close, but how close depends on the model. In our tests on a 64GB Mac, Qwen 3.8 27B at 6-bit picked the same next word as Q8 98.9% of the time, while LLM-jp-4.2 8B at 4-bit matched only 93.0%.</p><p>Take <b>Q4</b> when it’s the difference between fitting and not. Take <b>Q8</b> (or Q6) when you have room, for small models, and for code or math, where small slips compound. On MoE models the extra bits barely cost speed (Qwen4: 88 → 70 tok/s); on dense ones they do (LLM-jp-4.2 8B: 87 → 59).</p></div>
   <div class="box"><h2>Mixture-of-experts</h2><p>An MoE model needs memory for all its parameters but runs at the speed of the few active per token. That’s why most big models today are MoE.</p></div>
   <div class="box"><h2>Data center GPUs</h2><p>The 🏢 line counts 80GB <a href="https://en.wikipedia.org/wiki/Hopper_(microarchitecture)" target="_blank" rel="noopener">H100s</a> (<a href="https://en.wikipedia.org/wiki/Ampere_(microarchitecture)" target="_blank" rel="noopener">A100s</a> are the same size) and ~180GB <a href="https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)" target="_blank" rel="noopener">B200s</a> needed to hold 8-bit (FP8) weights, using 90% of each card. Real deployments round up to 2, 4, or 8 GPUs per server and want spare memory for long contexts and many users.</p></div>
   <div class="box"><h2>Comparable Claude and ChatGPT models</h2><p>Names the Claude and ChatGPT API models you’d reach for to do the same kind of task. It isn’t a claim of equal performance; open models still trail on harder versions of these tasks.</p></div>
@@ -751,6 +751,7 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
   "MiniMax": "CN",
   "Mistral": "FR",
   "Moonshot AI": "CN",
+  "NII": "JP",
   "NVIDIA": "US",
   "Tencent": "CN",
   "Thinking Machines": "US",
@@ -820,6 +821,14 @@ footer{margin-top:2rem; font-size:.84rem; color:var(--ink-soft); text-align:cent
      "pop": 2,
      "released": "2026-08-18",
      "hf": "https://huggingface.co/ornith-ai/Ornith-1.5-9B"
+    },
+    {
+     "name": "LLM-jp-4.2 8B",
+     "lab": "NII",
+     "use": "Japanese and English chat and reasoning, trained from scratch by Japan's National Institute of Informatics on a mostly public corpus.",
+     "license": "Apache 2.0",
+     "released": "2026-12-22",
+     "hf": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
     }
    ],
    "gem": {
